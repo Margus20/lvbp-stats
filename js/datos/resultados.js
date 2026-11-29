@@ -1,56 +1,56 @@
 export const RESULTADOS = [
     // ============================================
-    // VIERNES 27 DE NOVIEMBRE 2026
+    // SÁBADO 28 DE NOVIEMBRE 2026
     // ============================================
     {
-        "fecha": "27 Nov 2026",
-        "visitante": "Cardenales",
-        "local": "Bravos",
-        "scoreVisitante": "2",
-        "scoreLocal": "15",
+        "fecha": "28 Nov 2026",
+        "visitante": "Tiburones",
+        "local": "Tigres",
+        "scoreVisitante": "6",
+        "scoreLocal": "9",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Junior Guerra",
-        "pitcherPerdedor": "Jose Atencio",
+        "pitcherGanador": "Beau Philip",
+        "pitcherPerdedor": "Alex Carrillo",
         "pitcherSalvador": "",
         "estado": "finalizado"
     },
     {
-        "fecha": "27 Nov 2026",
-        "visitante": "Tigres",
+        "fecha": "28 Nov 2026",
+        "visitante": "Cardenales",
         "local": "Leones",
         "scoreVisitante": "10",
-        "scoreLocal": "11",
+        "scoreLocal": "5",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Tomohiro Anraku",
-        "pitcherPerdedor": "Daniel Juarez",
+        "pitcherGanador": "Cruz Noriega",
+        "pitcherPerdedor": "Kevin Valdez",
         "pitcherSalvador": "",
         "estado": "finalizado"
     },
     {
-        "fecha": "27 Nov 2026",
+        "fecha": "28 Nov 2026",
         "visitante": "Águilas",
-        "local": "Tiburones",
-        "scoreVisitante": "4",
-        "scoreLocal": "11",
-        "innings": "9",
-        "finalizado": true,
-        "pitcherGanador": "Pedro Rodriguez",
-        "pitcherPerdedor": "Carlos Navas",
-        "pitcherSalvador": "",
-        "estado": "finalizado"
-    },
-    {
-        "fecha": "27 Nov 2026",
-        "visitante": "Navegantes",
         "local": "Caribes",
         "scoreVisitante": "7",
-        "scoreLocal": "12",
+        "scoreLocal": "9",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Moises Diaz",
-        "pitcherPerdedor": "Yorman Gómez",
+        "pitcherGanador": "Miguel Cienfuegos",
+        "pitcherPerdedor": "Eiberson Castellano",
+        "pitcherSalvador": "Saul Teran",
+        "estado": "finalizado"
+    },
+    {
+        "fecha": "28 Nov 2026",
+        "visitante": "Navegantes",
+        "local": "Bravos",
+        "scoreVisitante": "5",
+        "scoreLocal": "14",
+        "innings": "9",
+        "finalizado": true,
+        "pitcherGanador": "Félix Doubront",
+        "pitcherPerdedor": "Jhonathan Diaz",
         "pitcherSalvador": "",
         "estado": "finalizado"
     }
