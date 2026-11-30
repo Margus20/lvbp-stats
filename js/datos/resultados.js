@@ -1,57 +1,57 @@
 export const RESULTADOS = [
     // ============================================
-    // SÁBADO 28 DE NOVIEMBRE 2026
+    // DOMINGO 29 DE NOVIEMBRE 2026
     // ============================================
     {
-        "fecha": "28 Nov 2026",
+        "fecha": "29 Nov 2026",
         "visitante": "Tiburones",
-        "local": "Tigres",
-        "scoreVisitante": "6",
-        "scoreLocal": "9",
-        "innings": "9",
-        "finalizado": true,
-        "pitcherGanador": "Beau Philip",
-        "pitcherPerdedor": "Alex Carrillo",
-        "pitcherSalvador": "",
-        "estado": "finalizado"
-    },
-    {
-        "fecha": "28 Nov 2026",
-        "visitante": "Cardenales",
         "local": "Leones",
-        "scoreVisitante": "10",
-        "scoreLocal": "5",
+        "scoreVisitante": "7",
+        "scoreLocal": "10",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Cruz Noriega",
-        "pitcherPerdedor": "Kevin Valdez",
+        "pitcherGanador": "Ricardo Rodríguez",
+        "pitcherPerdedor": "Douglas Orellana",
         "pitcherSalvador": "",
         "estado": "finalizado"
     },
     {
-        "fecha": "28 Nov 2026",
+        "fecha": "29 Nov 2026",
         "visitante": "Águilas",
         "local": "Caribes",
-        "scoreVisitante": "7",
-        "scoreLocal": "9",
+        "scoreVisitante": "15",
+        "scoreLocal": "6",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Miguel Cienfuegos",
-        "pitcherPerdedor": "Eiberson Castellano",
-        "pitcherSalvador": "Saul Teran",
+        "pitcherGanador": "Nick Fanti",
+        "pitcherPerdedor": "Oswald Mori",
+        "pitcherSalvador": "",
         "estado": "finalizado"
     },
     {
-        "fecha": "28 Nov 2026",
-        "visitante": "Navegantes",
-        "local": "Bravos",
-        "scoreVisitante": "5",
-        "scoreLocal": "14",
+        "fecha": "29 Nov 2026",
+        "visitante": "Tigres",
+        "local": "Cardenales",
+        "scoreVisitante": "0",
+        "scoreLocal": "2",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Félix Doubront",
-        "pitcherPerdedor": "Jhonathan Diaz",
-        "pitcherSalvador": "",
+        "pitcherGanador": "Max Castillo",
+        "pitcherPerdedor": "Richard Gallardo",
+        "pitcherSalvador": "Scott Engler",
+        "estado": "finalizado"
+    },
+    {
+        "fecha": "29 Nov 2026",
+        "visitante": "Navegantes",
+        "local": "Bravos",
+        "scoreVisitante": "2",
+        "scoreLocal": "3",
+        "innings": "9",
+        "finalizado": true,
+        "pitcherGanador": "Carlos Teller",
+        "pitcherPerdedor": "Cristofer Gomez",
+        "pitcherSalvador": "Luis Cohen",
         "estado": "finalizado"
     }
 ];
