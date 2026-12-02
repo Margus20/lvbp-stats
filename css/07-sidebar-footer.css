@@ -1,8 +1,10 @@
 /* ========================================== */
-/* 7. SIDEBAR, FOOTER Y ACCIONES */
+/* 7. SIDEBAR, FOOTER Y ACCIONES - MOBILE FIRST */
 /* ========================================== */
 
-/*  TEXTURA DE BÉISBOL PARA EL SIDEBAR */
+/* ========================================== */
+/* SIDEBAR DE PUBLICIDAD (sin cambios) */
+/* ========================================== */
 .sidebar-publicidad {
     position: relative;
     background-image: url('../img/textura-beisbol.png');
@@ -28,130 +30,190 @@
     z-index: 1;
 }
 
+/* ========================================== */
+/* MARCA FINAL DE ARTÍCULO (sin cambios) */
+/* ========================================== */
 .marca-final-articulo {
-    text-align: center; padding: 30px 20px; margin: 30px 0;
+    text-align: center;
+    padding: clamp(1rem, 3vw, 1.875rem) clamp(0.75rem, 2vw, 1.25rem);
+    margin: clamp(1.25rem, 3vw, 1.875rem) 0;
     background: linear-gradient(135deg, #f5f0e8 0%, #f0ebe3 100%);
-    border-radius: 12px; border: 2px dashed #ffd700;
+    border-radius: 12px;
+    border: 2px dashed #ffd700;
 }
-.logo-marca-final { width: 100px; height: auto; margin-bottom: 10px; opacity: 0.9; }
-.texto-marca-final { color: #d32f2f; font-weight: 600; font-size: 1rem; margin: 0; }
 
-/* 🆕 BOTONES DE COMPARTIR EN SECCIONES */
-.acciones-seccion { 
-    margin-top: 25px; 
-    padding-top: 20px; 
-    border-top: 1px dashed #ccc; 
-    text-align: center; 
+.logo-marca-final {
+    width: clamp(5rem, 15vw, 6.25rem);
+    height: auto;
+    margin-bottom: 0.625rem;
+    opacity: 0.9;
 }
-.acciones-seccion p { 
-    color: #666; 
-    font-size: 0.9rem; 
-    margin-bottom: 10px; 
-    font-weight: 600; 
+
+.texto-marca-final {
+    color: #d32f2f;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    margin: 0;
 }
-.botones-compartir-mini { 
-    display: flex; 
-    justify-content: center; 
-    gap: 10px; 
+
+/* ========================================== */
+/* BOTONES DE COMPARTIR EN SECCIONES (sin cambios) */
+/* ========================================== */
+.acciones-seccion {
+    margin-top: 1.5625rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed #ccc;
+    text-align: center;
 }
-.botones-compartir-mini button {
-    width: 40px; 
-    height: 40px; 
-    border-radius: 50%; 
-    border: none; 
-    color: #fff;
-    font-size: 1.1rem; 
-    cursor: pointer; 
-    transition: all 0.3s; 
+
+.acciones-seccion p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.625rem;
+    font-weight: 600;
+}
+
+.botones-compartir-mini {
     display: flex;
-    align-items: center; 
-    justify-content: center; 
+    justify-content: center;
+    gap: 0.625rem;
+}
+
+.botones-compartir-mini button {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
 }
-.botones-compartir-mini button:hover { 
-    transform: translateY(-3px); 
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+
+.botones-compartir-mini button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
+
 .botones-compartir-mini button:nth-child(1) { background: #25D366; }
 .botones-compartir-mini button:nth-child(2) { background: #0088cc; }
 .botones-compartir-mini button:nth-child(3) { background: #000000; }
 .botones-compartir-mini button:nth-child(4) { background: #1877F2; }
 
-footer { 
-    background: #1a1a1a; 
-    padding: 30px 0 20px; 
-    text-align: center; 
-    border-top: 3px solid #ffd700; 
+/* ========================================== */
+/* 🆕 FOOTER - DISEÑO MOBILE FIRST */
+/* ========================================== */
+.footer-principal {
+    background: #1a1a1a;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(1rem, 3vw, 1.5rem);
+    border-top: 3px solid #ffd700;
 }
-.footer-texto { 
-    color: #fff; 
-    font-size: 0.9rem; 
-    margin-bottom: 10px; 
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(0.75rem, 3vw, 1.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 2rem);
 }
-.footer-creditos { 
-    color: #ffd700; 
-    font-size: 0.85rem; 
-    margin-bottom: 15px; 
+
+/* ---------- REDES SOCIALES (cuadrícula líquida) ---------- */
+.footer-redes {
+    text-align: center;
 }
-.footer-social { 
-    display: flex; 
-    justify-content: center; 
-    gap: 15px; 
+
+.footer-redes-titulo {
+    color: #ffd700;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+    letter-spacing: 1px;
+    margin: 0 0 clamp(0.75rem, 2vw, 1rem) 0;
 }
-.footer-social a { 
-    color: #fff; 
-    font-size: 1.2rem; 
-    transition: color 0.3s; 
+
+.footer-redes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.5rem, 1.5vw, 0.75rem);
+    max-width: 600px;
+    margin: 0 auto;
 }
-.footer-social a:hover { 
-    color: #ffd700; 
+
+.footer-social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: clamp(0.75rem, 2vw, 1rem);
+    background: #d32f2f;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s;
+    min-height: 4rem; /* Tamaño táctil mínimo para accesibilidad */
+}
+
+.footer-social-link i {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.footer-social-link span {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.footer-social-link:hover {
+    background: #ffd700;
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* ---------- INFORMACIÓN LEGAL ---------- */
+.footer-info {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.footer-texto {
+    color: #fff;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    margin: 0 0 0.625rem 0;
+    line-height: 1.5;
+}
+
+.footer-creditos {
+    color: #ffd700;
+    font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+    margin: 0;
 }
 
 /* ========================================== */
-/* 📱 RESPONSIVE: TABLETS */
+/* 📱 TABLET (600px en adelante): 3 columnas */
 /* ========================================== */
-@media (max-width: 1024px) {
-    .sidebar-publicidad {
-        min-height: auto;
+@media (min-width: 600px) {
+    .footer-redes-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
 /* ========================================== */
-/* 📱 RESPONSIVE: SMARTPHONES */
+/* 💻 ESCRITORIO (900px en adelante): 6 columnas */
 /* ========================================== */
-@media (max-width: 768px) {
-    .sidebar-publicidad {
-        min-height: auto;
-        flex-direction: row;
+@media (min-width: 900px) {
+    .footer-redes-grid {
+        grid-template-columns: repeat(6, 1fr);
     }
     
-    .marca-final-articulo {
-        padding: 20px 15px;
-        margin: 20px 0;
-    }
-    
-    .footer-texto {
-        font-size: 0.8rem;
-    }
-    
-    .footer-creditos {
-        font-size: 0.75rem;
-    }
-}
-
-/* ========================================== */
-/* 📱 RESPONSIVE: SMARTPHONES PEQUEÑOS */
-/* ========================================== */
-@media (max-width: 480px) {
-    .marca-final-articulo {
-        padding: 15px 10px;
-    }
-    
-    .logo-marca-final {
-        width: 80px;
-    }
-    
-    .texto-marca-final {
-        font-size: 0.9rem;
+    .footer-social-link {
+        min-height: 5rem;
     }
 }
