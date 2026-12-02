@@ -5,7 +5,7 @@ export const CALENDARIO = [
         "visitante": "Cardenales",
         "local": "Tigres",
         "lugar": "Estadio José Pérez Colmenares",
-        "transmision": "BYM Sport",
+        "transmision": "BYM Sport / TVES",
         "enVivo": false,
         "finalizado": false
     },
