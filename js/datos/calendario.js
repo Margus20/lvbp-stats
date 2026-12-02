@@ -1,3 +1,22 @@
 export const CALENDARIO = [
-    // No hay juegos programados para hoy (30 Nov 2026)
+    {
+        "fecha": "2 Dic 2026",
+        "hora": "7:00 PM",
+        "visitante": "Cardenales",
+        "local": "Tigres",
+        "lugar": "Estadio José Pérez Colmenares",
+        "transmision": "BYM Sport",
+        "enVivo": false,
+        "finalizado": false
+    },
+    {
+        "fecha": "2 Dic 2026",
+        "hora": "7:00 PM",
+        "visitante": "Navegantes",
+        "local": "Leones",
+        "lugar": "Estadio Monumental Simón Bolívar",
+        "transmision": "Televen / IVC",
+        "enVivo": false,
+        "finalizado": false
+    }
 ];
