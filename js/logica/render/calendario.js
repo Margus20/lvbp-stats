@@ -2,6 +2,39 @@ import { CALENDARIO } from '../../datos/calendario.js';
 import { CANALES } from '../../datos/canales.js';
 import { getLogo, getColor, getColorTexto } from '../utils.js';
 
+// ============================================
+// 🆕 FUNCIÓN: Convierte "2 Dic 2026" → "MIÉRCOLES 02 DE DICIEMBRE DE 2026"
+// ============================================
+function formatearFechaLarga(fechaCorta) {
+    // Mapeo de meses abreviados a números (0-11)
+    const mesesMap = {
+        'Ene': 0, 'Feb': 1, 'Mar': 2, 'Abr': 3, 'May': 4, 'Jun': 5,
+        'Jul': 6, 'Ago': 7, 'Sep': 8, 'Oct': 9, 'Nov': 10, 'Dic': 11
+    };
+    
+    // Parsear: "2 Dic 2026" → ["2", "Dic", "2026"]
+    const partes = fechaCorta.split(' ');
+    const dia = parseInt(partes[0]);
+    const mes = mesesMap[partes[1]];
+    const anio = parseInt(partes[2]);
+    
+    // Crear objeto Date (mes es 0-indexado)
+    const fecha = new Date(anio, mes, dia);
+    
+    // Formatear en español: "miércoles, 02 de diciembre de 2026"
+    const opciones = {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    };
+    
+    const fechaLarga = fecha.toLocaleDateString('es-ES', opciones);
+    
+    // Convertir a mayúsculas
+    return fechaLarga.toUpperCase();
+}
+
 export function renderCalendario() {
     const container = document.getElementById("calendario-container");
     const section = document.getElementById("calendario");
@@ -11,8 +44,17 @@ export function renderCalendario() {
 
     if (titulo && CALENDARIO.length > 0) {
         const fechasUnicas = [...new Set(CALENDARIO.map(j => j.fecha))];
-        const textoFecha = fechasUnicas.length === 1 ? fechasUnicas[0].toUpperCase() : "PRÓXIMOS JUEGOS";
-        titulo.innerHTML = `<img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-seccion"> JORNADA - ${textoFecha}`;
+        
+        // 🆕 Si hay una sola fecha, la convertimos al formato largo
+        // Si hay múltiples fechas, mostramos "PRÓXIMOS JUEGOS"
+        let textoFecha;
+        if (fechasUnicas.length === 1) {
+            textoFecha = formatearFechaLarga(fechasUnicas[0]);
+        } else {
+            textoFecha = "PRÓXIMOS JUEGOS";
+        }
+        
+        titulo.innerHTML = `<img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-seccion"> <span class="titulo-jornada-texto">JORNADA - ${textoFecha}</span>`;
     }
 
     CALENDARIO.forEach(j => {
