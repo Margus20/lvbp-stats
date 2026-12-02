@@ -105,7 +105,7 @@
 .botones-compartir-mini button:nth-child(4) { background: #1877F2; }
 
 /* ========================================== */
-/* 🆕 FOOTER - DISEÑO MOBILE FIRST */
+/* 🆕 FOOTER - CUADRITOS SUTILES TIPO HEADER */
 /* ========================================== */
 .footer-principal {
     background: #1a1a1a;
@@ -119,10 +119,10 @@
     padding: 0 clamp(0.75rem, 3vw, 1.25rem);
     display: flex;
     flex-direction: column;
-    gap: clamp(1.5rem, 4vw, 2rem);
+    gap: clamp(1.25rem, 3vw, 1.75rem);
 }
 
-/* ---------- REDES SOCIALES (cuadrícula líquida) ---------- */
+/* ---------- REDES SOCIALES (cuadritos pequeños) ---------- */
 .footer-redes {
     text-align: center;
 }
@@ -130,50 +130,48 @@
 .footer-redes-titulo {
     color: #ffd700;
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+    font-size: clamp(1.1rem, 3.2vw, 1.4rem);
     letter-spacing: 1px;
     margin: 0 0 clamp(0.75rem, 2vw, 1rem) 0;
 }
 
 .footer-redes-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: clamp(0.5rem, 1.5vw, 0.75rem);
-    max-width: 600px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(0.5rem, 2vw, 0.85rem);
+    justify-items: center;
+    max-width: 420px;
     margin: 0 auto;
 }
 
 .footer-social-link {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    padding: clamp(0.75rem, 2vw, 1rem);
+    width: clamp(2.4rem, 7vw, 3rem);
+    height: clamp(2.4rem, 7vw, 3rem);
     background: #d32f2f;
     color: #fff;
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: 6px;
     transition: all 0.3s;
-    min-height: 4rem; /* Tamaño táctil mínimo para accesibilidad */
 }
 
 .footer-social-link i {
-    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    line-height: 1;
 }
 
+/* Ocultamos la etiqueta de texto para que sea solo ícono, como en el header */
 .footer-social-link span {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(0.7rem, 2vw, 0.85rem);
-    font-weight: 500;
-    letter-spacing: 0.5px;
+    display: none;
 }
 
 .footer-social-link:hover {
     background: #ffd700;
     color: #000;
     transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 /* ---------- INFORMACIÓN LEGAL ---------- */
@@ -197,23 +195,29 @@
 }
 
 /* ========================================== */
-/* 📱 TABLET (600px en adelante): 3 columnas */
+/* 📱 TABLET (600px en adelante): cuadritos un poco más grandes */
 /* ========================================== */
 @media (min-width: 600px) {
-    .footer-redes-grid {
-        grid-template-columns: repeat(3, 1fr);
+    .footer-social-link {
+        width: clamp(2.6rem, 5vw, 3rem);
+        height: clamp(2.6rem, 5vw, 3rem);
+        border-radius: 8px;
+    }
+    .footer-social-link i {
+        font-size: clamp(1.1rem, 2.5vw, 1.3rem);
     }
 }
 
 /* ========================================== */
-/* 💻 ESCRITORIO (900px en adelante): 6 columnas */
+/* 💻 ESCRITORIO (900px en adelante): más separación y tamaño */
 /* ========================================== */
 @media (min-width: 900px) {
     .footer-redes-grid {
-        grid-template-columns: repeat(6, 1fr);
+        max-width: 520px;
+        gap: clamp(0.75rem, 1.5vw, 1rem);
     }
-    
     .footer-social-link {
-        min-height: 5rem;
+        width: 3rem;
+        height: 3rem;
     }
 }
