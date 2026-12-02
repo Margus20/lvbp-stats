@@ -1,26 +1,29 @@
-<!-- HEADER Y NAVEGACIÓN -->
+<!-- HEADER Y NAVEGACIÓN - Diseño Mobile First Responsive -->
 <header class="header-principal">
     <div class="header-container">
-        <div class="header-izquierda">
+        <!-- 🎯 LOGO: siempre a la izquierda -->
+        <div class="header-logo">
             <img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/logo_pag.png" alt="LVBP al Día" class="logo-header">
-            
-            <!-- 🆕 BADGE DE FASE ACTUAL - Estilo como en la imagen -->
+        </div>
+        
+        <!-- 🎯 BADGE: siempre centrado -->
+        <div class="header-badge">
             <div class="fase-badge-header">
                 <span class="fase-titulo" id="faseTitulo">RONDA REGULAR</span>
                 <span class="fase-subtitulo">LVBP al Día</span>
             </div>
-            
-            <button class="menu-hamburguesa" id="menuBtn"><span></span><span></span><span></span></button>
         </div>
-        <div class="header-derecha">
-            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        
+        <!-- 🎯 HAMBURGUESA: siempre a la derecha -->
+        <div class="header-acciones">
+            <button class="menu-hamburguesa" id="menuBtn" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </div>
+    
     <nav class="nav-menu" id="navMenu">
         <ul>
             <li><a href="#noticias">Noticias</a></li>
@@ -31,14 +34,15 @@
         </ul>
         
         <!-- 🆕 NAVEGACIÓN ENTRE FASES Y TORNEOS -->
-        <div style="border-top: 1px solid #ffd700; padding-top: 10px; margin-top: 10px; text-align: center;">
-            <p style="color: #ffd700; font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 8px;">FASES Y TORNEOS</p>
-            <a href="index.html" style="display: inline-block; color: #ffffff; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; padding: 4px 12px; margin: 3px; border: 1px solid #ffffff; border-radius: 4px; transition: all 0.3s;">TEMPORADA REGULAR</a>
-            <a href="comodin.html" style="display: inline-block; color: #ffd700; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; padding: 4px 12px; margin: 3px; border: 1px solid #ffd700; border-radius: 4px; transition: all 0.3s;">SERIE DEL COMODÍN</a>
-            <a href="round-robin.html" style="display: inline-block; color: #4ade80; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; padding: 4px 12px; margin: 3px; border: 1px solid #4ade80; border-radius: 4px; transition: all 0.3s;">ROUND ROBIN</a>
-            <a href="final.html" style="display: inline-block; color: #d32f2f; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; padding: 4px 12px; margin: 3px; border: 1px solid #d32f2f; border-radius: 4px; transition: all 0.3s; font-weight: bold;">LA GRAN FINAL</a>
-            <br style="display: block; margin: 8px 0;">
-            <a href="serie-americas.html" style="display: inline-block; color: #2196f3; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; padding: 4px 12px; margin: 3px; border: 1px solid #2196f3; border-radius: 4px; transition: all 0.3s; font-weight: bold;">🌎 SERIE DE LAS AMÉRICAS</a>
+        <div class="nav-fases-container">
+            <p class="nav-fases-titulo">FASES Y TORNEOS</p>
+            <div class="nav-fases-botones">
+                <a href="index.html" class="fase-btn fase-btn-regular">TEMPORADA REGULAR</a>
+                <a href="comodin.html" class="fase-btn fase-btn-comodin">SERIE DEL COMODÍN</a>
+                <a href="round-robin.html" class="fase-btn fase-btn-rr">ROUND ROBIN</a>
+                <a href="final.html" class="fase-btn fase-btn-final">LA GRAN FINAL</a>
+                <a href="serie-americas.html" class="fase-btn fase-btn-americas">🌎 SERIE DE LAS AMÉRICAS</a>
+            </div>
         </div>
     </nav>
 </header>
