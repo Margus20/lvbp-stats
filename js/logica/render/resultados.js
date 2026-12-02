@@ -1,6 +1,39 @@
 import { RESULTADOS } from '../../datos/resultados.js';
 import { getColor, getLogo, getColorTexto } from '../utils.js';
 
+// ============================================
+// 🆕 FUNCIÓN: Convierte "29 Nov 2026" → "DOMINGO 29 DE NOVIEMBRE DE 2026"
+// ============================================
+function formatearFechaLarga(fechaCorta) {
+    // Mapeo de meses abreviados a números (0-11)
+    const mesesMap = {
+        'Ene': 0, 'Feb': 1, 'Mar': 2, 'Abr': 3, 'May': 4, 'Jun': 5,
+        'Jul': 6, 'Ago': 7, 'Sep': 8, 'Oct': 9, 'Nov': 10, 'Dic': 11
+    };
+    
+    // Parsear: "29 Nov 2026" → ["29", "Nov", "2026"]
+    const partes = fechaCorta.split(' ');
+    const dia = parseInt(partes[0]);
+    const mes = mesesMap[partes[1]];
+    const anio = parseInt(partes[2]);
+    
+    // Crear objeto Date (mes es 0-indexado)
+    const fecha = new Date(anio, mes, dia);
+    
+    // Formatear en español: "domingo, 29 de noviembre de 2026"
+    const opciones = {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    };
+    
+    const fechaLarga = fecha.toLocaleDateString('es-ES', opciones);
+    
+    // Convertir a mayúsculas
+    return fechaLarga.toUpperCase();
+}
+
 export function renderResultados() {
     const container = document.getElementById("resultados-container");
     const section = document.getElementById("resultados");
@@ -9,7 +42,10 @@ export function renderResultados() {
     container.innerHTML = '';
 
     if (titulo && RESULTADOS.length > 0) {
-        titulo.innerHTML = `<img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-seccion"> RESULTADOS - ${RESULTADOS[RESULTADOS.length - 1].fecha.toUpperCase()}`;
+        // 🆕 Convertimos la fecha corta al formato largo con día de la semana
+        const fechaCorta = RESULTADOS[RESULTADOS.length - 1].fecha;
+        const fechaLarga = formatearFechaLarga(fechaCorta);
+        titulo.innerHTML = `<img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-seccion"> <span class="titulo-jornada-texto">RESULTADOS - ${fechaLarga}</span>`;
     }
 
     RESULTADOS.forEach(r => {
