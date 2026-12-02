@@ -345,3 +345,45 @@
 .btn-compartir.twitter { background: #000000; } .btn-compartir.twitter:hover { background: #333333; }
 .btn-compartir i { font-size: 1.2rem; }
 .logo-x-btn, .logo-x-mini { width: 20px; height: 20px; object-fit: contain; }
+
+/* ========================================== */
+/* 🆕 TÍTULO DE JORNADA RESPONSIVE */
+/* ========================================== */
+.titulo-jornada-texto {
+    display: inline;
+    font-size: clamp(0.85rem, 2.8vw, 1.3rem);
+    line-height: 1.3;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* En pantallas muy pequeñas (celulares), permitir salto de línea */
+@media (max-width: 480px) {
+    .titulo-seccion {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .titulo-jornada-texto {
+        font-size: clamp(0.75rem, 3.5vw, 0.95rem);
+        display: block;
+        width: 100%;
+    }
+    
+    .logo-seccion {
+        width: 40px;
+        height: auto;
+    }
+}
+
+/* En tablets, ajustar un poco */
+@media (min-width: 481px) and (max-width: 768px) {
+    .titulo-jornada-texto {
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    }
+}
