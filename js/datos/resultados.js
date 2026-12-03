@@ -1,57 +1,31 @@
 export const RESULTADOS = [
     // ============================================
-    // DOMINGO 29 DE NOVIEMBRE 2026
+    // MIÉRCOLES 2 DE DICIEMBRE 2026
     // ============================================
     {
-        "fecha": "29 Nov 2026",
-        "visitante": "Tiburones",
-        "local": "Leones",
-        "scoreVisitante": "7",
-        "scoreLocal": "10",
+        "fecha": "2 Dic 2026",
+        "visitante": "Cardenales",
+        "local": "Tigres",
+        "scoreVisitante": "8",
+        "scoreLocal": "4",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Ricardo Rodríguez",
-        "pitcherPerdedor": "Douglas Orellana",
+        "pitcherGanador": "Gustavo Rodriguez",
+        "pitcherPerdedor": "Jose Gonzalez",
         "pitcherSalvador": "",
         "estado": "finalizado"
     },
     {
-        "fecha": "29 Nov 2026",
-        "visitante": "Águilas",
-        "local": "Caribes",
-        "scoreVisitante": "15",
+        "fecha": "2 Dic 2026",
+        "visitante": "Navegantes",
+        "local": "Leones",
+        "scoreVisitante": "4",
         "scoreLocal": "6",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Nick Fanti",
-        "pitcherPerdedor": "Oswald Mori",
+        "pitcherGanador": "Norwith Gudiño",
+        "pitcherPerdedor": "Jesus Tinoco",
         "pitcherSalvador": "",
-        "estado": "finalizado"
-    },
-    {
-        "fecha": "29 Nov 2026",
-        "visitante": "Tigres",
-        "local": "Cardenales",
-        "scoreVisitante": "0",
-        "scoreLocal": "2",
-        "innings": "9",
-        "finalizado": true,
-        "pitcherGanador": "Max Castillo",
-        "pitcherPerdedor": "Richard Gallardo",
-        "pitcherSalvador": "Scott Engler",
-        "estado": "finalizado"
-    },
-    {
-        "fecha": "29 Nov 2026",
-        "visitante": "Navegantes",
-        "local": "Bravos",
-        "scoreVisitante": "2",
-        "scoreLocal": "3",
-        "innings": "9",
-        "finalizado": true,
-        "pitcherGanador": "Carlos Teller",
-        "pitcherPerdedor": "Cristofer Gomez",
-        "pitcherSalvador": "Luis Cohen",
         "estado": "finalizado"
     }
 ];
