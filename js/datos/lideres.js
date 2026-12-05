@@ -1,6 +1,6 @@
 // ============================================
 // LÍDERES ESTADÍSTICOS - ACTUALIZACIÓN AUTOMÁTICA
-// Actualizado: 2026-12-05 10:29:32
+// Actualizado: 2026-12-05 16:59:14
 // ============================================
 
 export const LIDERES = {
