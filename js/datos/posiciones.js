@@ -5,81 +5,81 @@ export const POSICIONES = [
     {
         "numero": 1,
         "nombre": "Leones",
-        "jj": "38",
-        "jg": "22",
+        "jj": "39",
+        "jg": "23",
         "jp": "16",
-        "pct": ".579",
+        "pct": ".590",
         "dif": "-",
-        "racha": "P1"
+        "racha": "G1"
     },
     {
         "numero": 2,
         "nombre": "Tigres",
-        "jj": "38",
-        "jg": "22",
+        "jj": "39",
+        "jg": "23",
         "jp": "16",
-        "pct": ".579",
+        "pct": ".590",
         "dif": "-",
-        "racha": "P3"
+        "racha": "G1"
     },
     {
         "numero": 3,
         "nombre": "Cardenales",
-        "jj": "39",
-        "jg": "22",
+        "jj": "40",
+        "jg": "23",
         "jp": "17",
-        "pct": ".564",
+        "pct": ".575",
         "dif": "0.5",
-        "racha": "G5"
+        "racha": "G6"
     },
     {
         "numero": 4,
-        "nombre": "Caribes",
-        "jj": "37",
-        "jg": "19",
-        "jp": "18",
-        "pct": ".514",
-        "dif": "2.5",
-        "racha": "P3"
+        "nombre": "Magallanes",
+        "jj": "40",
+        "jg": "20",
+        "jp": "20",
+        "pct": ".500",
+        "dif": "3.5",
+        "racha": "G2"
     },
     {
         "numero": 5,
-        "nombre": "Tiburones",
-        "jj": "39",
+        "nombre": "Caribes",
+        "jj": "38",
         "jg": "19",
-        "jp": "20",
-        "pct": ".487",
+        "jp": "19",
+        "pct": ".500",
         "dif": "3.5",
-        "racha": "G1"
+        "racha": "P4"
     },
     {
         "numero": 6,
-        "nombre": "Magallanes",
-        "jj": "39",
+        "nombre": "Tiburones",
+        "jj": "40",
         "jg": "19",
-        "jp": "20",
-        "pct": ".487",
-        "dif": "3.5",
-        "racha": "G1"
+        "jp": "21",
+        "pct": ".475",
+        "dif": "4.5",
+        "racha": "P1"
     },
     {
         "numero": 7,
         "nombre": "Bravos",
-        "jj": "39",
+        "jj": "40",
         "jg": "16",
-        "jp": "23",
-        "pct": ".410",
-        "dif": "6.5",
-        "racha": "P1"
+        "jp": "24",
+        "pct": ".400",
+        "dif": "7.5",
+        "racha": "P2"
     },
     {
         "numero": 8,
         "nombre": "Águilas",
-        "jj": "41",
+        "jj": "42",
         "jg": "16",
-        "jp": "25",
-        "pct": ".390",
-        "dif": "7.5",
-        "racha": "G2"
+        "jp": "26",
+        "pct": ".381",
+        "dif": "8.5",
+        "racha": "P1"
     }
 ];
