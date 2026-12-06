@@ -1,56 +1,56 @@
 export const RESULTADOS = [
     // ============================================
-    // VIERNES 4 DE DICIEMBRE 2026
+    // SÁBADO 5 DE DICIEMBRE 2026
     // ============================================
     {
-        "fecha": "4 Dic 2026",
+        "fecha": "5 Dic 2026",
+        "visitante": "Navegantes",
+        "local": "Tiburones",
+        "scoreVisitante": "6",
+        "scoreLocal": "7",
+        "innings": "9",
+        "finalizado": true,
+        "pitcherGanador": "Chris Devenski",
+        "pitcherPerdedor": "Ricardo Sánchez",
+        "pitcherSalvador": "Ramon Santos",
+        "estado": "finalizado"
+    },
+    {
+        "fecha": "5 Dic 2026",
         "visitante": "Bravos",
-        "local": "Navegantes",
-        "scoreVisitante": "7",
-        "scoreLocal": "8",
-        "innings": "9",
-        "finalizado": true,
-        "pitcherGanador": "Raffi Vizcaíno",
-        "pitcherPerdedor": "Jorge Garcia",
-        "pitcherSalvador": "Felipe Vázquez",
-        "estado": "finalizado"
-    },
-    {
-        "fecha": "4 Dic 2026",
-        "visitante": "Caribes",
-        "local": "Cardenales",
-        "scoreVisitante": "5",
-        "scoreLocal": "11",
-        "innings": "9",
-        "finalizado": true,
-        "pitcherGanador": "Brett Garcia",
-        "pitcherPerdedor": "Cristian Hernandez",
-        "pitcherSalvador": "",
-        "estado": "finalizado"
-    },
-    {
-        "fecha": "4 Dic 2026",
-        "visitante": "Águilas",
-        "local": "Leones",
-        "scoreVisitante": "5",
-        "scoreLocal": "11",
-        "innings": "9",
-        "finalizado": true,
-        "pitcherGanador": "Wikelman González",
-        "pitcherPerdedor": "Andry Lara",
-        "pitcherSalvador": "",
-        "estado": "finalizado"
-    },
-    {
-        "fecha": "4 Dic 2026",
-        "visitante": "Tiburones",
         "local": "Tigres",
-        "scoreVisitante": "0",
-        "scoreLocal": "9",
+        "scoreVisitante": "4",
+        "scoreLocal": "13",
         "innings": "9",
         "finalizado": true,
-        "pitcherGanador": "Richard Gallardo",
-        "pitcherPerdedor": "Henry Centeno",
+        "pitcherGanador": "Christian Mejias",
+        "pitcherPerdedor": "Luis Escobar",
+        "pitcherSalvador": "",
+        "estado": "finalizado"
+    },
+    {
+        "fecha": "5 Dic 2026",
+        "visitante": "Cardenales",
+        "local": "Águilas",
+        "scoreVisitante": "6",
+        "scoreLocal": "7",
+        "innings": "9",
+        "finalizado": true,
+        "pitcherGanador": "Silvino Bracho",
+        "pitcherPerdedor": "Scott Engler",
+        "pitcherSalvador": "",
+        "estado": "finalizado"
+    },
+    {
+        "fecha": "5 Dic 2026",
+        "visitante": "Caribes",
+        "local": "Leones",
+        "scoreVisitante": "3",
+        "scoreLocal": "17",
+        "innings": "9",
+        "finalizado": true,
+        "pitcherGanador": "Wilmer Font",
+        "pitcherPerdedor": "Angel Cuenca",
         "pitcherSalvador": "",
         "estado": "finalizado"
     }
