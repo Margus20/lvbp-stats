@@ -1,5 +1,5 @@
 # ==========================================
-# SCRAPER: EXTRACCIÓN DE DATOS
+# SCRAPER: EXTRACCIÓN DE DATOS (CON DEBUG)
 # ==========================================
 import re
 import time
@@ -36,8 +36,7 @@ def buscar_indice_por_textos(mapa, textos_posibles):
 def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria):
     """
     Lee las columnas por el TEXTO del encabezado.
-    🆕 La heurística de detección ya no descarta celdas que contengan posiciones,
-    porque la validación real se hace después sobre el nombre limpio.
+    🆕 CON PRINTS DE DEBUG para diagnosticar el problema.
     """
     try:
         driver.execute_script("window.scrollTo(0, 0);")
@@ -65,7 +64,12 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
         if idx_nombre == -1:
             idx_nombre = -2
 
+        # 🆕 DEBUG: Mostrar configuración inicial
+        print(f"\n🔍 DEBUG {nombre_categoria}: idx_nombre={idx_nombre}, idx_equipo={idx_equipo}, idx_valor={idx_valor}")
+        print(f"🔍 DEBUG Encabezados detectados: {list(mapa.keys())[:15]}")
+
         jugadores = []
+        fila_num = 0
         for fila in filas[1:][:60]:
             celdas = fila.find_all('td')
             if not celdas or len(celdas) < 2:
@@ -86,8 +90,6 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
                 nombre_raw = ""
                 for i in range(min(4, len(celdas))):
                     t = celdas[i].get_text(strip=True)
-                    # 🆕 QUITAMOS el filtro es_palabra_equipo() de aquí
-                    # Solo verificamos que tenga 3+ caracteres y no sea número
                     if len(t) >= 3 and not t.isdigit() and not t.replace('.', '').isdigit():
                         nombre_raw = t
                         break
@@ -112,23 +114,42 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             else:
                 equipo_raw = leer(idx_equipo)
 
+            # 🆕 DEBUG: Mostrar primera celda de cada fila
+            fila_num += 1
+            if fila_num <= 10:  # Solo las primeras 10 filas
+                print(f"\n🔍 DEBUG Fila {fila_num}:")
+                print(f"   nombre_raw = [{nombre_raw}]")
+                print(f"   equipo_raw = [{equipo_raw}]")
+                print(f"   Primeras celdas: {[c.get_text(strip=True)[:20] for c in celdas[:5]]}")
+
             # PASO 1: LIMPIAR (símbolos, posición al final, paréntesis)
             nombre_limpio = nombre_raw.replace('#', '').replace('*', '').strip()
             nombre_limpio = re.sub(r'\s*(?:1B|2B|3B|SS|LF|CF|RF|C|DH|P)\s*$', '', nombre_limpio).strip()
             nombre_limpio = re.sub(r'\(.*?\)', '', nombre_limpio).strip()
+
+            if fila_num <= 10:
+                print(f"   nombre_limpio = [{nombre_limpio}]")
 
             # PASO 2: Rescatar abreviatura de equipo si viene pegada al nombre crudo
             if not equipo_raw:
                 m = re.search(r'\(([A-Z]{3})\)', nombre_raw)
                 if m:
                     equipo_raw = m.group(1)
+                    if fila_num <= 10:
+                        print(f"   equipo rescatado del nombre: [{equipo_raw}]")
 
             # PASO 3: VALIDAR sobre el nombre YA limpio
             if not nombre_limpio or len(nombre_limpio) < 3:
+                if fila_num <= 10:
+                    print(f"   ❌ DESCARTADO: nombre muy corto o vacío")
                 continue
             if es_palabra_equipo(nombre_limpio):
+                if fila_num <= 10:
+                    print(f"   ❌ DESCARTADO: es_palabra_equipo() = True")
                 continue
             if 'publicidad' in (equipo_raw or '').lower():
+                if fila_num <= 10:
+                    print(f"   ❌ DESCARTADO: contiene 'publicidad'")
                 continue
 
             # Formatear: "Carlos Pérez" -> "C. Pérez"
@@ -188,7 +209,10 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
                 "valor_numerico": float(valor.replace(',', '.'))
             })
 
-        print(f"📊 Extraídos {len(jugadores)} jugadores para {nombre_categoria}")
+            if fila_num <= 10:
+                print(f"   ✅ ACEPTADO: {nombre_final} = {valor}")
+
+        print(f"\n📊 Extraídos {len(jugadores)} jugadores para {nombre_categoria}")
         return jugadores
     except Exception as e:
         print(f"❌ Error al extraer: {e}")
