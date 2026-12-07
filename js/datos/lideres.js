@@ -1,63 +1,63 @@
 // ============================================
 // LÍDERES ESTADÍSTICOS - ACTUALIZACIÓN AUTOMÁTICA
-// Actualizado: 2026-12-07 15:45:33
+// Actualizado: 2026-12-07 16:29:08
 // ============================================
 
 export const LIDERES = {
     jonrones: [
-        {"posicion": 1, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
-        {"posicion": 2, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
-        {"posicion": 3, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"}
+        {"posicion": 1, "nombre": "C. Pérez (MAR)", "equipo": "bravos", "valor": "12"},
+        {"posicion": 2, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "9"},
+        {"posicion": 3, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "9"}
     ],
     hits: [
-        {"posicion": 1, "nombre": "S. MuzziottiRF (LAG)", "equipo": "tiburones", "valor": "65"},
-        {"posicion": 2, "nombre": "L. CedrolaRF (ARA)", "equipo": "tigres", "valor": "60"},
-        {"posicion": 3, "nombre": "A. Estrada2B (ZUL)", "equipo": "aguilas", "valor": "55"}
+        {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "65"},
+        {"posicion": 2, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "60"},
+        {"posicion": 3, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": "55"}
     ],
     dobles: [
-        {"posicion": 1, "nombre": "L. CedeñoDH (CAR)", "equipo": "leones", "valor": "17"},
-        {"posicion": 2, "nombre": "S. MuzziottiRF (LAG)", "equipo": "tiburones", "valor": "15"},
-        {"posicion": 3, "nombre": "T. Estrada2B (CAR)", "equipo": "leones", "valor": "13"}
+        {"posicion": 1, "nombre": "L. Cedeño (CAR)", "equipo": "leones", "valor": "17"},
+        {"posicion": 2, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "15"},
+        {"posicion": 3, "nombre": "T. Estrada (CAR)", "equipo": "leones", "valor": "13"}
     ],
     triples: [
-        {"posicion": 1, "nombre": "Y. DazaCF (CAR)", "equipo": "leones", "valor": "4"},
-        {"posicion": 2, "nombre": "J. BarrosaCF (LAG)", "equipo": "tiburones", "valor": "3"},
-        {"posicion": 3, "nombre": "A. Estrada2B (ZUL)", "equipo": "aguilas", "valor": "2"}
+        {"posicion": 1, "nombre": "Y. Daza (CAR)", "equipo": "leones", "valor": "4"},
+        {"posicion": 2, "nombre": "J. Barrosa (LAG)", "equipo": "tiburones", "valor": "3"},
+        {"posicion": 3, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": "2"}
     ],
     impulsadas: [
-        {"posicion": 1, "nombre": "S. MuzziottiRF (LAG)", "equipo": "tiburones", "valor": "44"},
-        {"posicion": 2, "nombre": "V. BericotoRF (CAR)", "equipo": "leones", "valor": "42"},
-        {"posicion": 3, "nombre": "D. Rodríguez1B (ARA)", "equipo": "tigres", "valor": "37"}
+        {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "44"},
+        {"posicion": 2, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "42"},
+        {"posicion": 3, "nombre": "D. Rodríguez (ARA)", "equipo": "tigres", "valor": "37"}
     ],
     basesRobadas: [
-        {"posicion": 1, "nombre": "Y. Hernández3B (LAR)", "equipo": "cardenales", "valor": "12"},
-        {"posicion": 2, "nombre": "L. CedrolaRF (ARA)", "equipo": "tigres", "valor": "11"},
-        {"posicion": 3, "nombre": "V. AriasLF (ZUL)", "equipo": "aguilas", "valor": "11"}
+        {"posicion": 1, "nombre": "Y. Hernández (LAR)", "equipo": "cardenales", "valor": "12"},
+        {"posicion": 2, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "11"},
+        {"posicion": 3, "nombre": "V. Arias (ZUL)", "equipo": "aguilas", "valor": "11"}
     ],
     basesPorBolas: [
-        {"posicion": 1, "nombre": "E. OlivaresLF (MAR)", "equipo": "bravos", "valor": "26"},
-        {"posicion": 2, "nombre": "A. Corredor1B (CAR)", "equipo": "leones", "valor": "26"},
-        {"posicion": 3, "nombre": "V. BericotoRF (CAR)", "equipo": "leones", "valor": "24"}
+        {"posicion": 1, "nombre": "E. Olivares (MAR)", "equipo": "bravos", "valor": "26"},
+        {"posicion": 2, "nombre": "A. Corredor (CAR)", "equipo": "leones", "valor": "26"},
+        {"posicion": 3, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "24"}
     ],
     ponchesBateo: [
-        {"posicion": 1, "nombre": "L. Sosa3B (CAR)", "equipo": "leones", "valor": "49"},
-        {"posicion": 2, "nombre": "D. Rodríguez1B (ARA)", "equipo": "tigres", "valor": "37"},
-        {"posicion": 3, "nombre": "L. CedeñoDH (CAR)", "equipo": "leones", "valor": "36"}
+        {"posicion": 1, "nombre": "L. Sosa (CAR)", "equipo": "leones", "valor": "49"},
+        {"posicion": 2, "nombre": "D. Rodríguez (ARA)", "equipo": "tigres", "valor": "37"},
+        {"posicion": 3, "nombre": "L. Cedeño (CAR)", "equipo": "leones", "valor": "36"}
     ],
     average: [
-        {"posicion": 1, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
-        {"posicion": 2, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
-        {"posicion": 3, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"}
+        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".409"},
+        {"posicion": 2, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": ".382"},
+        {"posicion": 3, "nombre": "C. Rodríguez (CAR)", "equipo": "leones", "valor": ".375"}
     ],
     slugging: [
-        {"posicion": 1, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
-        {"posicion": 2, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
-        {"posicion": 3, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"}
+        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".689"},
+        {"posicion": 2, "nombre": "C. Pérez (MAR)", "equipo": "bravos", "valor": ".627"},
+        {"posicion": 3, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": ".623"}
     ],
     ops: [
-        {"posicion": 1, "nombre": "V. BericotoRF (CAR)", "equipo": "leones", "valor": "1.198"},
-        {"posicion": 2, "nombre": "G. GonzalezLF (ANZ)", "equipo": "caribes", "valor": "1.090"},
-        {"posicion": 3, "nombre": "R. Odor3B (CAR)", "equipo": "leones", "valor": "1.039"}
+        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "1.198"},
+        {"posicion": 2, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "1.090"},
+        {"posicion": 3, "nombre": "R. Odor (CAR)", "equipo": "leones", "valor": "1.039"}
     ],
     efectividad: [
         {"posicion": 1, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": "5.05"},
@@ -70,9 +70,9 @@ export const LIDERES = {
         {"posicion": 3, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": "2"}
     ],
     salvados: [
-        {"posicion": 1, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
-        {"posicion": 2, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
-        {"posicion": 3, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"}
+        {"posicion": 1, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": "0"},
+        {"posicion": 2, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "0"},
+        {"posicion": 3, "nombre": "J. Gonzalez (ARA)", "equipo": "tigres", "valor": "0"}
     ],
     inningsLanzados: [
         {"posicion": 1, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "47.1"},
