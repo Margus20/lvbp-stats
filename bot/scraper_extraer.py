@@ -126,7 +126,8 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
 
             # Limpiar nombre
             nombre_limpio = nombre_raw.replace('#', '').replace('*', '').strip()
-            posiciones_finales = [' 1B', ' 2B', ' 3B', ' SS', ' LF', ' CF', ' RF', ' C', ' DH', ' P']
+            # 🆕 Sin espacios al inicio: detecta "MuzziottiRF" y lo convierte en "Muzziotti"
+            posiciones_finales = ['1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'C', 'DH', 'P']
             for pos in posiciones_finales:
                 if nombre_limpio.endswith(pos):
                     nombre_limpio = nombre_limpio[:-len(pos)].strip()
