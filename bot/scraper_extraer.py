@@ -1,4 +1,4 @@
-Mantener pulsando 99# ==========================================
+# ==========================================
 # SCRAPER: EXTRACCIÓN DE DATOS (CON DEBUG DE TABLAS)
 # ==========================================
 import re
@@ -36,7 +36,7 @@ def buscar_indice_por_textos(mapa, textos_posibles):
 def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria):
     """
     Lee las columnas por el TEXTO del encabezado.
-    🆕 CON DEBUG DE TABLAS para identificar cuál está leyendo.
+    CON DEBUG DE TABLAS para identificar cuál está leyendo.
     """
     try:
         driver.execute_script("window.scrollTo(0, 0);")
@@ -47,8 +47,8 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
         if not tablas:
             return []
 
-        # 🆕 DEBUG: Mostrar información de todas las tablas
-        print(f"\n🔍 DEBUG {nombre_categoria}: Total de tablas encontradas: {len(tablas)}")
+        # DEBUG: Mostrar información de todas las tablas
+        print(f"\nDEBUG {nombre_categoria}: Total de tablas encontradas: {len(tablas)}")
         for i, t in enumerate(tablas):
             num_filas = len(t.find_all('tr'))
             ths = t.find_all('th')
@@ -72,7 +72,7 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
         if idx_nombre == -1:
             idx_nombre = -2
 
-        print(f"\n🔍 DEBUG {nombre_categoria}: idx_nombre={idx_nombre}, idx_equipo={idx_equipo}, idx_valor={idx_valor}")
+        print(f"\nDEBUG {nombre_categoria}: idx_nombre={idx_nombre}, idx_equipo={idx_equipo}, idx_valor={idx_valor}")
 
         jugadores = []
         fila_num = 0
@@ -91,7 +91,7 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
                     return celdas[real].get_text(strip=True)
                 return ""
 
-            # --- NOMBRE (crudo) ---
+            # NOMBRE (crudo)
             if idx_nombre == -2:
                 nombre_raw = ""
                 for i in range(min(4, len(celdas))):
@@ -102,7 +102,7 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             else:
                 nombre_raw = leer(idx_nombre)
 
-            # --- EQUIPO (crudo) ---
+            # EQUIPO (crudo)
             if idx_equipo == -1:
                 equipo_raw = ""
                 for i in range(min(5, len(celdas))):
@@ -123,7 +123,7 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             # DEBUG: Mostrar primeras 10 filas
             fila_num += 1
             if fila_num <= 10:
-                print(f"\n🔍 DEBUG Fila {fila_num}:")
+                print(f"\nDEBUG Fila {fila_num}:")
                 print(f"   nombre_raw = [{nombre_raw}]")
                 print(f"   equipo_raw = [{equipo_raw}]")
                 print(f"   Primeras celdas: {[c.get_text(strip=True)[:20] for c in celdas[:5]]}")
@@ -145,11 +145,11 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             # PASO 3: VALIDAR
             if not nombre_limpio or len(nombre_limpio) < 3:
                 if fila_num <= 10:
-                    print(f"   ❌ DESCARTADO: nombre muy corto")
+                    print(f"   DESCARTADO: nombre muy corto")
                 continue
             if es_palabra_equipo(nombre_limpio):
                 if fila_num <= 10:
-                    print(f"   ❌ DESCARTADO: es_palabra_equipo() = True")
+                    print(f"   DESCARTADO: es_palabra_equipo() = True")
                 continue
             if 'publicidad' in (equipo_raw or '').lower():
                 continue
@@ -203,12 +203,12 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             })
 
             if fila_num <= 10:
-                print(f"   ✅ ACEPTADO: {nombre_final} = {valor}")
+                print(f"   ACEPTADO: {nombre_final} = {valor}")
 
-        print(f"\n📊 Extraídos {len(jugadores)} jugadores para {nombre_categoria}")
+        print(f"\nExtraídos {len(jugadores)} jugadores para {nombre_categoria}")
         return jugadores
     except Exception as e:
-        print(f"❌ Error al extraer: {e}")
+        print(f"Error al extraer: {e}")
         import traceback
         traceback.print_exc()
         return []
