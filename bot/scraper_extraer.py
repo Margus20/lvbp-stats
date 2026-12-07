@@ -1,5 +1,5 @@
-# ==========================================
-# SCRAPER: EXTRACCIÓN DE DATOS (CON DEBUG)
+Mantener pulsando 99# ==========================================
+# SCRAPER: EXTRACCIÓN DE DATOS (CON DEBUG DE TABLAS)
 # ==========================================
 import re
 import time
@@ -36,7 +36,7 @@ def buscar_indice_por_textos(mapa, textos_posibles):
 def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria):
     """
     Lee las columnas por el TEXTO del encabezado.
-    🆕 CON PRINTS DE DEBUG para diagnosticar el problema.
+    🆕 CON DEBUG DE TABLAS para identificar cuál está leyendo.
     """
     try:
         driver.execute_script("window.scrollTo(0, 0);")
@@ -46,6 +46,14 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
         tablas = soup.find_all('table')
         if not tablas:
             return []
+
+        # 🆕 DEBUG: Mostrar información de todas las tablas
+        print(f"\n🔍 DEBUG {nombre_categoria}: Total de tablas encontradas: {len(tablas)}")
+        for i, t in enumerate(tablas):
+            num_filas = len(t.find_all('tr'))
+            ths = t.find_all('th')
+            encabezados = [normalizar(th.get_text(strip=True)) for th in ths[:10]]
+            print(f"   Tabla {i}: {num_filas} filas, encabezados: {encabezados}")
 
         tabla = max(tablas, key=lambda t: len(t.find_all('tr')))
         filas = tabla.find_all('tr')
@@ -64,9 +72,7 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
         if idx_nombre == -1:
             idx_nombre = -2
 
-        # 🆕 DEBUG: Mostrar configuración inicial
         print(f"\n🔍 DEBUG {nombre_categoria}: idx_nombre={idx_nombre}, idx_equipo={idx_equipo}, idx_valor={idx_valor}")
-        print(f"🔍 DEBUG Encabezados detectados: {list(mapa.keys())[:15]}")
 
         jugadores = []
         fila_num = 0
@@ -114,15 +120,15 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             else:
                 equipo_raw = leer(idx_equipo)
 
-            # 🆕 DEBUG: Mostrar primera celda de cada fila
+            # DEBUG: Mostrar primeras 10 filas
             fila_num += 1
-            if fila_num <= 10:  # Solo las primeras 10 filas
+            if fila_num <= 10:
                 print(f"\n🔍 DEBUG Fila {fila_num}:")
                 print(f"   nombre_raw = [{nombre_raw}]")
                 print(f"   equipo_raw = [{equipo_raw}]")
                 print(f"   Primeras celdas: {[c.get_text(strip=True)[:20] for c in celdas[:5]]}")
 
-            # PASO 1: LIMPIAR (símbolos, posición al final, paréntesis)
+            # PASO 1: LIMPIAR
             nombre_limpio = nombre_raw.replace('#', '').replace('*', '').strip()
             nombre_limpio = re.sub(r'\s*(?:1B|2B|3B|SS|LF|CF|RF|C|DH|P)\s*$', '', nombre_limpio).strip()
             nombre_limpio = re.sub(r'\(.*?\)', '', nombre_limpio).strip()
@@ -130,29 +136,25 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             if fila_num <= 10:
                 print(f"   nombre_limpio = [{nombre_limpio}]")
 
-            # PASO 2: Rescatar abreviatura de equipo si viene pegada al nombre crudo
+            # PASO 2: Rescatar abreviatura
             if not equipo_raw:
                 m = re.search(r'\(([A-Z]{3})\)', nombre_raw)
                 if m:
                     equipo_raw = m.group(1)
-                    if fila_num <= 10:
-                        print(f"   equipo rescatado del nombre: [{equipo_raw}]")
 
-            # PASO 3: VALIDAR sobre el nombre YA limpio
+            # PASO 3: VALIDAR
             if not nombre_limpio or len(nombre_limpio) < 3:
                 if fila_num <= 10:
-                    print(f"   ❌ DESCARTADO: nombre muy corto o vacío")
+                    print(f"   ❌ DESCARTADO: nombre muy corto")
                 continue
             if es_palabra_equipo(nombre_limpio):
                 if fila_num <= 10:
                     print(f"   ❌ DESCARTADO: es_palabra_equipo() = True")
                 continue
             if 'publicidad' in (equipo_raw or '').lower():
-                if fila_num <= 10:
-                    print(f"   ❌ DESCARTADO: contiene 'publicidad'")
                 continue
 
-            # Formatear: "Carlos Pérez" -> "C. Pérez"
+            # Formatear
             partes = nombre_limpio.split()
             if len(partes) >= 2:
                 inicial = partes[0][0].upper() + "."
@@ -180,7 +182,7 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
 
             nombre_final = f"{nombre_formateado} ({abrev_equipo})"
 
-            # Leer valor por texto de encabezado
+            # Leer valor
             valor = "0"
             if idx_valor >= 0:
                 valor_celda = leer(idx_valor)
@@ -192,15 +194,6 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
                         valor = valor_celda
                     except ValueError:
                         valor = "0"
-            else:
-                for i in range(len(celdas) - 1, -1, -1):
-                    t = celdas[i].get_text(strip=True)
-                    try:
-                        float(t.replace(',', '.'))
-                        valor = t
-                        break
-                    except ValueError:
-                        continue
 
             jugadores.append({
                 "nombre": nombre_final,
