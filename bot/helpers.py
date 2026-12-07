@@ -52,10 +52,16 @@ def ordenar_y_tomar_top3(jugadores, categoria):
 def categoria_sospechosa(nombre, top3):
     """
     Red de seguridad: detecta si una categoría salió corrupta.
-    Sospechosa si está vacía, si todos los valores son 0, o si algún nombre es equipo.
+    Solo marca como sospechosa si TODOS los valores son 0 Y hay nombres de equipo.
+    Si al menos uno tiene valor > 0, la categoría es válida.
     """
     if not top3:
         return True
-    todos_cero = all(str(t['valor']) in ['0', '0.0', '0.00'] for t in top3)
+    
+    # Si al menos uno tiene valor > 0, no es sospechosa
+    if any(t['valor_numerico'] > 0 for t in top3):
+        return False
+    
+    # Si todos son 0, verificar si hay nombres de equipo
     nombres_malos = any(es_palabra_equipo(t['nombre']) for t in top3)
-    return todos_cero or nombres_malos
+    return nombres_malos
