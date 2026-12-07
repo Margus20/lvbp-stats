@@ -36,8 +36,9 @@ def buscar_indice_por_textos(mapa, textos_posibles):
 
 def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria):
     """
-    Lee las columnas por el TEXTO del encabezado y valida que el nombre
-    detectado no sea un equipo/posición.
+    Lee las columnas por el TEXTO del encabezado.
+    🆕 Limpia la posición del nombre ANTES de validar, para no descartar
+    jugadores como 'Angel Reyes RF' o 'Moisés Gómez RF'.
     """
     try:
         # Scroll al inicio para asegurar carga
@@ -77,25 +78,26 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             offset = max(0, num_ths - len(celdas))
 
             def leer(idx):
-                if idx < 0: return ""
+                if idx < 0:
+                    return ""
                 real = idx - offset
                 if 0 <= real < len(celdas):
                     return celdas[real].get_text(strip=True)
                 return ""
 
-            # --- NOMBRE ---
+            # --- NOMBRE (crudo) ---
             if idx_nombre == -2:
                 nombre_raw = ""
                 for i in range(min(4, len(celdas))):
                     t = celdas[i].get_text(strip=True)
-                    if (len(t) >= 3 and not t.isdigit() and not t.replace('.','').isdigit()
+                    if (len(t) >= 3 and not t.isdigit() and not t.replace('.', '').isdigit()
                             and not es_palabra_equipo(t)):
                         nombre_raw = t
                         break
             else:
                 nombre_raw = leer(idx_nombre)
 
-            # --- EQUIPO ---
+            # --- EQUIPO (crudo) ---
             if idx_equipo == -1:
                 equipo_raw = ""
                 for i in range(min(5, len(celdas))):
@@ -113,28 +115,23 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             else:
                 equipo_raw = leer(idx_equipo)
 
-            # 🛡️ VALIDACIÓN: descartar si el "nombre" es en realidad un equipo
-            if not nombre_raw or es_palabra_equipo(nombre_raw):
-                continue
+            # 🆕 PASO 1: LIMPIAR PRIMERO (símbolos, posición al final, paréntesis)
+            # La regex maneja tanto "Reyes RF" (con espacio) como "ReyesRF" (sin espacio)
+            nombre_limpio = nombre_raw.replace('#', '').replace('*', '').strip()
+            nombre_limpio = re.sub(r'\s*(?:1B|2B|3B|SS|LF|CF|RF|C|DH|P)\s*$', '', nombre_limpio).strip()
+            nombre_limpio = re.sub(r'\(.*?\)', '', nombre_limpio).strip()
 
-            # Rescatar abreviatura si el equipo está vacío
+            # 🆕 PASO 2: Rescatar abreviatura de equipo si viene pegada al nombre crudo
             if not equipo_raw:
                 m = re.search(r'\(([A-Z]{3})\)', nombre_raw)
                 if m:
                     equipo_raw = m.group(1)
-                    nombre_raw = re.sub(r'\(.*?\)', '', nombre_raw).strip()
 
-            # Limpiar nombre
-            nombre_limpio = nombre_raw.replace('#', '').replace('*', '').strip()
-            # 🆕 Sin espacios al inicio: detecta "MuzziottiRF" y lo convierte en "Muzziotti"
-            posiciones_finales = ['1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'C', 'DH', 'P']
-            for pos in posiciones_finales:
-                if nombre_limpio.endswith(pos):
-                    nombre_limpio = nombre_limpio[:-len(pos)].strip()
-                    break
-
-            nombre_limpio = re.sub(r'\(.*?\)', '', nombre_limpio).strip()
+            # 🆕 PASO 3: VALIDAR sobre el nombre YA limpio
+            # Aquí 'Angel Reyes' ya no tiene 'RF', así que no se descarta
             if not nombre_limpio or len(nombre_limpio) < 3:
+                continue
+            if es_palabra_equipo(nombre_limpio):
                 continue
             if 'publicidad' in (equipo_raw or '').lower():
                 continue
