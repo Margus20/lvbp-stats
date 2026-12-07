@@ -25,7 +25,6 @@ def buscar_indice_por_textos(mapa, textos_posibles):
         tn = normalizar(t)
         if tn in mapa:
             return mapa[tn]
-    # Búsqueda por "contiene"
     for t in textos_posibles:
         tn = normalizar(t)
         for k, v in mapa.items():
@@ -37,11 +36,10 @@ def buscar_indice_por_textos(mapa, textos_posibles):
 def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria):
     """
     Lee las columnas por el TEXTO del encabezado.
-    🆕 Limpia la posición del nombre ANTES de validar, para no descartar
-    jugadores como 'Angel Reyes RF' o 'Moisés Gómez RF'.
+    🆕 La heurística de detección ya no descarta celdas que contengan posiciones,
+    porque la validación real se hace después sobre el nombre limpio.
     """
     try:
-        # Scroll al inicio para asegurar carga
         driver.execute_script("window.scrollTo(0, 0);")
         time.sleep(1.5)
 
@@ -57,7 +55,6 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
 
         mapa, num_ths = mapear_encabezados(tabla)
 
-        # Índices por texto real
         idx_valor = mapa.get(normalizar(texto_columna_objetivo), -1)
         if idx_valor == -1:
             idx_valor = buscar_indice_por_textos(mapa, [texto_columna_objetivo])
@@ -66,7 +63,7 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
         idx_equipo = buscar_indice_por_textos(mapa, CABECERA_EQUIPO)
 
         if idx_nombre == -1:
-            idx_nombre = -2  # marca "detectar en vivo"
+            idx_nombre = -2
 
         jugadores = []
         for fila in filas[1:][:60]:
@@ -74,7 +71,6 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             if not celdas or len(celdas) < 2:
                 continue
 
-            # Alineación si th y td no coinciden en cantidad
             offset = max(0, num_ths - len(celdas))
 
             def leer(idx):
@@ -90,8 +86,9 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
                 nombre_raw = ""
                 for i in range(min(4, len(celdas))):
                     t = celdas[i].get_text(strip=True)
-                    if (len(t) >= 3 and not t.isdigit() and not t.replace('.', '').isdigit()
-                            and not es_palabra_equipo(t)):
+                    # 🆕 QUITAMOS el filtro es_palabra_equipo() de aquí
+                    # Solo verificamos que tenga 3+ caracteres y no sea número
+                    if len(t) >= 3 and not t.isdigit() and not t.replace('.', '').isdigit():
                         nombre_raw = t
                         break
             else:
@@ -115,20 +112,18 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
             else:
                 equipo_raw = leer(idx_equipo)
 
-            # 🆕 PASO 1: LIMPIAR PRIMERO (símbolos, posición al final, paréntesis)
-            # La regex maneja tanto "Reyes RF" (con espacio) como "ReyesRF" (sin espacio)
+            # PASO 1: LIMPIAR (símbolos, posición al final, paréntesis)
             nombre_limpio = nombre_raw.replace('#', '').replace('*', '').strip()
             nombre_limpio = re.sub(r'\s*(?:1B|2B|3B|SS|LF|CF|RF|C|DH|P)\s*$', '', nombre_limpio).strip()
             nombre_limpio = re.sub(r'\(.*?\)', '', nombre_limpio).strip()
 
-            # 🆕 PASO 2: Rescatar abreviatura de equipo si viene pegada al nombre crudo
+            # PASO 2: Rescatar abreviatura de equipo si viene pegada al nombre crudo
             if not equipo_raw:
                 m = re.search(r'\(([A-Z]{3})\)', nombre_raw)
                 if m:
                     equipo_raw = m.group(1)
 
-            # 🆕 PASO 3: VALIDAR sobre el nombre YA limpio
-            # Aquí 'Angel Reyes' ya no tiene 'RF', así que no se descarta
+            # PASO 3: VALIDAR sobre el nombre YA limpio
             if not nombre_limpio or len(nombre_limpio) < 3:
                 continue
             if es_palabra_equipo(nombre_limpio):
@@ -177,7 +172,6 @@ def extraer_TODOS_los_jugadores(driver, texto_columna_objetivo, nombre_categoria
                     except ValueError:
                         valor = "0"
             else:
-                # Fallback: última celda numérica
                 for i in range(len(celdas) - 1, -1, -1):
                     t = celdas[i].get_text(strip=True)
                     try:
