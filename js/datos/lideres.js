@@ -1,13 +1,13 @@
 // ============================================
 // LÍDERES ESTADÍSTICOS - ACTUALIZACIÓN AUTOMÁTICA
-// Actualizado: 2026-12-07 09:47:40
+// Actualizado: 2026-12-07 15:45:33
 // ============================================
 
 export const LIDERES = {
     jonrones: [
-        {"posicion": 1, "nombre": "C. Pérez1B (MAR)", "equipo": "bravos", "valor": "12"},
-        {"posicion": 2, "nombre": "V. BericotoRF (CAR)", "equipo": "leones", "valor": "9"},
-        {"posicion": 3, "nombre": "G. GonzalezLF (ANZ)", "equipo": "caribes", "valor": "9"}
+        {"posicion": 1, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
+        {"posicion": 2, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
+        {"posicion": 3, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"}
     ],
     hits: [
         {"posicion": 1, "nombre": "S. MuzziottiRF (LAG)", "equipo": "tiburones", "valor": "65"},
@@ -45,14 +45,14 @@ export const LIDERES = {
         {"posicion": 3, "nombre": "L. CedeñoDH (CAR)", "equipo": "leones", "valor": "36"}
     ],
     average: [
-        {"posicion": 1, "nombre": "↳. Tigres (CAR)", "equipo": "leones", "valor": ".421"},
-        {"posicion": 2, "nombre": "V. BericotoRF (CAR)", "equipo": "leones", "valor": ".409"},
-        {"posicion": 3, "nombre": "A. Estrada2B (ZUL)", "equipo": "aguilas", "valor": ".382"}
+        {"posicion": 1, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
+        {"posicion": 2, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
+        {"posicion": 3, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"}
     ],
     slugging: [
-        {"posicion": 1, "nombre": "V. BericotoRF (CAR)", "equipo": "leones", "valor": ".689"},
-        {"posicion": 2, "nombre": "C. Pérez1B (MAR)", "equipo": "bravos", "valor": ".627"},
-        {"posicion": 3, "nombre": "G. GonzalezLF (ANZ)", "equipo": "caribes", "valor": ".623"}
+        {"posicion": 1, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
+        {"posicion": 2, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
+        {"posicion": 3, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"}
     ],
     ops: [
         {"posicion": 1, "nombre": "V. BericotoRF (CAR)", "equipo": "leones", "valor": "1.198"},
@@ -70,9 +70,9 @@ export const LIDERES = {
         {"posicion": 3, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": "2"}
     ],
     salvados: [
-        {"posicion": 1, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": "0"},
-        {"posicion": 2, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "0"},
-        {"posicion": 3, "nombre": "J. Gonzalez (ARA)", "equipo": "tigres", "valor": "0"}
+        {"posicion": 1, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
+        {"posicion": 2, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"},
+        {"posicion": 3, "nombre": "Por definir (CAR)", "equipo": "leones", "valor": "0"}
     ],
     inningsLanzados: [
         {"posicion": 1, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "47.1"},
