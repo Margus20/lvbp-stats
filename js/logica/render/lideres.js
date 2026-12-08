@@ -1,4 +1,5 @@
 import { LIDERES, obtenerMascota } from '../../datos/lideres.js';
+import { getColor, getColorTexto } from '../utils.js';
 
 export function renderLideres() {
     const categoriasAMostrar = {
@@ -24,11 +25,38 @@ export function renderLideres() {
         lideres.forEach(lider => {
             const rutaMascota = obtenerMascota(lider.equipo);
             let nombreLimpio = lider.nombre.replace(/\s*(?:1B|2B|3B|SS|LF|CF|RF|C|DH|P)\s*(?=\(|$)/gi, ' ').replace(/\s+/g, ' ').trim();
+            
+            // Obtener colores del equipo desde utils.js
+            const colorFondo = getColor(lider.equipo);
+            const colorTexto = getColorTexto(lider.equipo);
+            
             const item = document.createElement('div');
             item.className = 'item-lider';
-            item.setAttribute('data-equipo', lider.equipo);
-            item.innerHTML = `<div class="posicion">#${lider.posicion}</div><img src="${rutaMascota}" alt="Mascota" class="mascota-img" onerror="this.src='mascotas/leo.jpg'"><div class="info-jugador"><span class="nombre" title="${nombreLimpio}">${nombreLimpio}</span></div><div class="valor">${lider.valor}</div>`;
+            
+            // Aplicar colores directamente en línea
+            item.style.background = `linear-gradient(135deg, ${colorFondo} 0%, ${oscurecerColor(colorFondo, 20)} 100%)`;
+            item.style.border = `1px solid ${colorFondo}`;
+            item.style.borderLeft = `4px solid ${colorFondo}`;
+            
+            item.innerHTML = `
+                <div class="posicion" style="color: ${colorTexto}">#${lider.posicion}</div>
+                <img src="${rutaMascota}" alt="Mascota" class="mascota-img" onerror="this.src='mascotas/leo.jpg'">
+                <div class="info-jugador">
+                    <span class="nombre" style="color: ${colorTexto}" title="${nombreLimpio}">${nombreLimpio}</span>
+                </div>
+                <div class="valor" style="color: ${colorTexto}; background: rgba(255,255,255,0.15)">${lider.valor}</div>
+            `;
             contenedor.appendChild(item);
         });
     }
+}
+
+// Función auxiliar para oscurecer un color hex (para el degradado)
+function oscurecerColor(hex, porcentaje) {
+    hex = hex.replace('#', '');
+    const num = parseInt(hex, 16);
+    const r = Math.max(0, (num >> 16) - porcentaje);
+    const g = Math.max(0, ((num >> 8) & 0x00FF) - porcentaje);
+    const b = Math.max(0, (num & 0x0000FF) - porcentaje);
+    return `#${(r << 16 | g << 8 | b).toString(16).padStart(6, '0')}`;
 }
