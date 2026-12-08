@@ -70,14 +70,15 @@ export const MASCOTAS = {
     'tigres': 'mascotas/tigre.jpg',
     'cardenales': 'mascotas/guarito.jpg',
     'caribes': 'mascotas/caribito.jpg',
-    'aguilas': 'mascotas/agui.jpg'
+    'aguilas': 'mascotas/agui.jpg',
+    'empate': 'img/lvbp.png'
 };
 
 // ============================================
 // FUNCIÓN PARA OBTENER MASCOTA
 // ============================================
 export function obtenerMascota(equipo) {
-    return MASCOTAS[equipo.toLowerCase()] || 'mascotas/leo.jpg';
+    return MASCOTAS[equipo.toLowerCase()] || 'img/lvbp.png';
 }
 """
 
