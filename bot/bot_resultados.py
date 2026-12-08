@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 URL = "https://stats.lvbp.com/resultados.php"
 
 # 🆕 Cuantos dias retroceder desde hoy (1=ayer, 2=antier, etc.)
-DIAS_ATRAS = 2
+DIAS_ATRAS = 1
 
 MAPA_EQUIPOS = {
     'Tiburones': 'tiburones', 'Tiburones de La Guaira': 'tiburones',
@@ -156,7 +156,7 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
 
     finalizado = estado.lower() in ['finalizado', 'finished', 'final']
 
-    print(f"   ✅ Tarjeta {indice+1}: {v_nom} ({v_r}) vs {l_nom} ({l_r}) - {estado}")
+    print(f"   ✅ Tarjeta {indice+1}: {v_nom} ({v_r}) vs {l_nom} ({l_r}) - {estado} | G: {pg}")
 
     return {
         'tipo': 'juego', 'fecha': '',
