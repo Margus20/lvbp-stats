@@ -10,7 +10,7 @@ from .helpers import (
     formatear_nombre, rescatar_abreviatura
 )
 
-MAX_PAGINAS = 5  # Límite de seguridad para evitar bucles infinitos
+MAX_PAGINAS = 5  # Límite de seguridad absoluto
 
 
 def extraer_jugadores_pagina(page, idx_valor):
@@ -110,13 +110,11 @@ def hay_siguiente_pagina(page):
     Devuelve el locator si existe, None si no.
     """
     try:
-        # Buscar enlaces con texto "Siguiente", "Next" o "»"
         botones = page.locator("a").all()
         for btn in botones:
             try:
                 texto = btn.inner_text().strip().lower()
                 if 'siguiente' in texto or 'next' in texto or '»' in texto:
-                    # Verificar que no esté deshabilitado
                     clase = btn.get_attribute('class') or ''
                     if 'disabled' not in clase.lower():
                         return btn
@@ -127,18 +125,47 @@ def hay_siguiente_pagina(page):
     return None
 
 
+def obtener_total_paginas(page):
+    """
+    Lee el texto "Página X de Y" del pie de la tabla y devuelve Y.
+    Si no lo encuentra, devuelve None (y se usa MAX_PAGINAS como respaldo).
+    """
+    try:
+        soup = BeautifulSoup(page.content(), 'html.parser')
+        # Buscar el texto en cualquier elemento de la página
+        texto_completo = soup.get_text()
+        # Patrón: "Página 1 de 2" o "Página 1 de 2"
+        match = re.search(r'Página\s+\d+\s+de\s+(\d+)', texto_completo, re.IGNORECASE)
+        if match:
+            total = int(match.group(1))
+            if 1 <= total <= MAX_PAGINAS:
+                return total
+    except Exception:
+        pass
+    return None
+
+
 def extraer_todos_los_jugadores(page, idx_valor, nombre_categoria):
     """
-    Navega TODAS las páginas y extrae todos los jugadores.
-    🆕 SIEMPRE navega todas las páginas, sin importar si se ordenó o no.
-    Devuelve la lista completa sin duplicados.
+    Navega las páginas indicadas por el pie de la tabla ("Página X de Y")
+    y extrae todos los jugadores sin duplicados.
+    🆕 Lee el total real de páginas en lugar de intentar siempre hasta MAX_PAGINAS.
     """
+    # 🆕 Detectar cuántas páginas hay realmente
+    total_paginas = obtener_total_paginas(page)
+    if total_paginas is not None:
+        limite = total_paginas
+        print(f"   📑 La tabla indica {limite} página(s) en total")
+    else:
+        limite = MAX_PAGINAS
+        print(f"   ⚠️ No se detectó el total de páginas, usando límite de seguridad: {limite}")
+
     todos_jugadores = []
     nombres_vistos = set()
     pagina_actual = 1
 
-    while pagina_actual <= MAX_PAGINAS:
-        print(f"   📄 Extrayendo página {pagina_actual}...")
+    while pagina_actual <= limite:
+        print(f"   📄 Extrayendo página {pagina_actual} de {limite}...")
         jugadores_pagina = extraer_jugadores_pagina(page, idx_valor)
         print(f"      ✅ {len(jugadores_pagina)} jugadores extraídos")
 
@@ -155,6 +182,11 @@ def extraer_todos_los_jugadores(page, idx_valor, nombre_categoria):
         # Si no hay jugadores nuevos, detenerse
         if nuevos == 0:
             print(f"      🏁 No hay más jugadores nuevos")
+            break
+
+        # Si ya llegamos al total, no intentar más
+        if pagina_actual >= limite:
+            print(f"      🏁 Se alcanzó el total de páginas ({limite})")
             break
 
         # Buscar botón "Siguiente"
