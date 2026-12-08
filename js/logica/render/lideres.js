@@ -26,6 +26,7 @@ export function renderLideres() {
             let nombreLimpio = lider.nombre.replace(/\s*(?:1B|2B|3B|SS|LF|CF|RF|C|DH|P)\s*(?=\(|$)/gi, ' ').replace(/\s+/g, ' ').trim();
             const item = document.createElement('div');
             item.className = 'item-lider';
+            item.setAttribute('data-equipo', lider.equipo);
             item.innerHTML = `<div class="posicion">#${lider.posicion}</div><img src="${rutaMascota}" alt="Mascota" class="mascota-img" onerror="this.src='mascotas/leo.jpg'"><div class="info-jugador"><span class="nombre" title="${nombreLimpio}">${nombreLimpio}</span></div><div class="valor">${lider.valor}</div>`;
             contenedor.appendChild(item);
         });
