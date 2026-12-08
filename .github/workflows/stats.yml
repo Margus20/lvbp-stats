@@ -21,14 +21,11 @@ jobs:
         with:
           python-version: '3.10'
           
-      # 🏆 SECRETO: Esta acción instala Chrome y lo añade al PATH del sistema automáticamente
-      - name: Configurar Chrome
-        uses: browser-actions/setup-chrome@v1
-        with:
-          chrome-version: stable
-          
       - name: Instalar dependencias de Python
-        run: pip install requests beautifulsoup4 selenium
+        run: pip install requests beautifulsoup4 playwright
+        
+      - name: Instalar navegadores de Playwright
+        run: playwright install chromium
         
       - name: Configurar Git
         run: |
