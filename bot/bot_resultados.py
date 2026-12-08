@@ -1,7 +1,6 @@
 # ==========================================
 # EXTRACTOR DE RESULTADOS LVBP (Playwright)
-# Usa page.content() para evitar problemas
-# de inyección dinámica de HTML
+# Corrige el problema del thead/tbody
 # ==========================================
 import time
 import re
@@ -28,7 +27,6 @@ MAPA_EQUIPOS = {
 
 
 def leer_fecha_actual(page):
-    """Lee la fecha del encabezado de la pagina."""
     try:
         for linea in page.inner_text('body').splitlines():
             l = linea.strip()
@@ -42,7 +40,6 @@ def leer_fecha_actual(page):
 
 
 def contar_juegos(page):
-    """Cuenta cuantas tarjetas de juego hay."""
     try:
         return page.locator(".p-2.border.rounded.bg-light").count()
     except Exception:
@@ -50,7 +47,6 @@ def contar_juegos(page):
 
 
 def ir_dia_anterior(page):
-    """Retrocede un dia con la flecha izquierda."""
     selectores = [
         "button[aria-label*='anterior' i]", "a[aria-label*='anterior' i]",
         "button[aria-label*='prev' i]", "a[aria-label*='prev' i]",
@@ -70,18 +66,23 @@ def ir_dia_anterior(page):
 
 
 def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
-    """Extrae los datos de una tarjeta de juego desde HTML completo."""
+    """Extrae los datos de una tarjeta de juego."""
     soup = BeautifulSoup(html_tarjeta, 'html.parser')
 
-    # Verificar que tenga tabla
     tabla = soup.find('table')
     if not tabla:
         print(f"   ⚠️ Tarjeta {indice+1}: no tiene tabla, saltando")
         return None
+
+    # 🆕 Buscar las filas dentro del tbody (no del thead)
+    tbody = tabla.find('tbody')
+    if not tbody:
+        print(f"   ⚠️ Tarjeta {indice+1}: no tiene tbody, saltando")
+        return None
     
-    filas = tabla.find_all('tr')
+    filas = tbody.find_all('tr')
     if len(filas) < 2:
-        print(f"   ⚠️ Tarjeta {indice+1}: menos de 2 filas, saltando")
+        print(f"   ⚠️ Tarjeta {indice+1}: menos de 2 filas en tbody, saltando")
         return None
 
     # Estado
@@ -115,11 +116,8 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
     
     if not v_nom or not l_nom:
         print(f"   ⚠️ Tarjeta {indice+1}: no se pudieron leer los equipos")
-        print(f"      Fila 1 HTML: {filas[0]}")
-        print(f"      Fila 2 HTML: {filas[1]}")
         return None
 
-    # Mapear nombres
     def mapear_equipo(nombre):
         if nombre in MAPA_EQUIPOS:
             return MAPA_EQUIPOS[nombre]
@@ -157,7 +155,6 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
 
 
 def extraer_juegos_de_ayer(page):
-    """Retrocede a ayer y extrae sus juegos usando page.content()."""
     if not ir_dia_anterior(page):
         print("   ⚠️ No se pudo retroceder al dia anterior")
         return [], ''
@@ -169,18 +166,14 @@ def extraer_juegos_de_ayer(page):
     if n == 0:
         return [], fecha_ayer
     
-    # 🆕 Obtener TODO el HTML de la página y buscar las tarjetas con BeautifulSoup
     html_completo = page.content()
     soup = BeautifulSoup(html_completo, 'html.parser')
-    
-    # Buscar todos los contenedores de tarjetas
     tarjetas = soup.find_all('div', class_='p-2 border rounded bg-light')
     print(f"   🔍 Encontradas {len(tarjetas)} tarjetas en el HTML completo")
     
     juegos = []
     for i, tarjeta in enumerate(tarjetas):
         try:
-            # Diagnóstico: mostrar primeros 300 chars del HTML de la tarjeta
             if i == 0:
                 print(f"   📄 HTML de la primera tarjeta (primeros 300 chars):")
                 print(f"      {str(tarjeta)[:300]}...")
@@ -196,7 +189,6 @@ def extraer_juegos_de_ayer(page):
 
 
 def generar_tarjeta_sin_juegos(fecha):
-    """Entrada especial para dias sin partidos."""
     return {
         'tipo': 'sin_juegos', 'fecha': fecha,
         'mensaje': 'No se jugaron partidos este día',
