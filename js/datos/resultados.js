@@ -4,10 +4,17 @@
 
 export const RESULTADOS = [
     {
-        "tipo": "sin_juegos",
+        "tipo": "juego",
         "fecha": "7 de diciembre 2026",
-        "mensaje": "No se jugaron partidos este día",
+        "visitante": "tiburones",
+        "local": "bravos",
+        "scoreVisitante": "3",
+        "scoreLocal": "2",
+        "innings": "9",
+        "pitcherGanador": "Alex Martinez",
+        "pitcherPerdedor": "Jorge Garcia",
+        "pitcherSalvador": "Jorge Alcala",
         "finalizado": true,
-        "estado": "descanso"
+        "estado": "finalizado"
     }
 ];
