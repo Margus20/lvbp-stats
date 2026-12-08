@@ -10,13 +10,21 @@ from .extractor import extraer_todos_los_jugadores
 from .helpers import ordenar_y_tomar_top3, categoria_sospechosa
 from .config import URL_LVBP
 
+# 🆕 Respaldo manual de picheo (la página oficial está congelada).
+# Si el archivo no existe, el bot cae al scrapeo normal sin romperse.
+try:
+    from .picheo_manual import RESPALDO_PITCHEO
+except ImportError:
+    RESPALDO_PITCHEO = {}
+    print("⚠️ No se encontró picheo_manual.py; el picheo se tomará de la página.")
+
 
 def obtener_todos_los_lideres(page):
     """
     Recorre todas las categorías, ordena, extrae y devuelve
     el diccionario final con los Top 3 de cada una.
-    🆕 Recarga la página entre categorías para evitar estado sucio.
-    🆕 SIEMPRE extrae todas las páginas, aunque no se ordene.
+    🆕 El picheo se toma del respaldo manual (picheo_manual.py).
+    🆕 El bateo se scrapea igual que siempre, sin cambios.
     """
     todos_los_lideres = {}
     sospechosas = []
@@ -28,6 +36,16 @@ def obtener_todos_los_lideres(page):
         menor_es_mejor = datos['menor_es_mejor']
 
         print(f"\n➡️ Procesando: {clave_cat.upper()} ({columna})")
+
+        # 🆕 ATAJA DE PITCHEO: si es picheo y existe en el respaldo,
+        # lo usamos directo y NO scrapeamos (ahorra recargas y clics).
+        if pestana == 'Pitcheo' and clave_cat in RESPALDO_PITCHEO:
+            top3 = RESPALDO_PITCHEO[clave_cat]
+            todos_los_lideres[clave_cat] = top3
+            print(f"   📌 Usando respaldo manual de picheo")
+            if top3:
+                print(f"   ✅ #{top3[0]['posicion']} {top3[0]['nombre']} ({top3[0]['valor']})")
+            continue
 
         # 🆕 Recargar la página para empezar limpio
         print(f"   🔄 Recargando página...")
