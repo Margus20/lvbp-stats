@@ -49,20 +49,8 @@ def extraer_jugadores_pagina(driver, hr_idx):
     return jugadores
 
 
-def hay_siguiente_pagina(driver):
-    """Verifica si hay botón 'Siguiente' disponible."""
-    try:
-        botones = driver.find_elements(By.CSS_SELECTOR, "a, button")
-        for btn in botones:
-            if 'siguiente' in btn.text.lower() or 'next' in btn.text.lower():
-                return btn
-    except:
-        pass
-    return None
-
-
 def main():
-    print("🚀 Bot simple v5 (con paginación)")
+    print("🚀 Bot simple v6 (con límite de páginas)")
 
     options = Options()
     options.add_argument("--headless")
@@ -103,33 +91,56 @@ def main():
         clic_javascript(driver, ths[hr_idx])
         print(f"   ✅ Tabla ordenada")
 
-        # 🆕 Navegar todas las páginas y extraer jugadores
+        # 🆕 Navegar páginas con LÍMITE de 5 páginas máximo
         todos_jugadores = []
+        nombres_vistos = set()  # Para detectar duplicados
         pagina_actual = 1
+        MAX_PAGINAS = 5  # Límite de seguridad
         
-        while True:
+        while pagina_actual <= MAX_PAGINAS:
             print(f"\n📄 Extrayendo página {pagina_actual}...")
             jugadores_pagina = extraer_jugadores_pagina(driver, hr_idx)
             print(f"   ✅ {len(jugadores_pagina)} jugadores extraídos")
-            todos_jugadores.extend(jugadores_pagina)
-
-            # Buscar botón "Siguiente"
-            btn_siguiente = hay_siguiente_pagina(driver)
             
-            if btn_siguiente:
-                # Verificar si el botón está habilitado (no desactivado)
-                if 'disabled' not in btn_siguiente.get_attribute('class').lower():
+            # Filtrar duplicados
+            nuevos = 0
+            for j in jugadores_pagina:
+                if j['nombre'] not in nombres_vistos:
+                    todos_jugadores.append(j)
+                    nombres_vistos.add(j['nombre'])
+                    nuevos += 1
+            
+            print(f"   🆕 {nuevos} jugadores nuevos (total acumulado: {len(todos_jugadores)})")
+            
+            # Si no hay jugadores nuevos, detenerse
+            if nuevos == 0:
+                print(f"   🏁 No hay más jugadores nuevos, deteniendo")
+                break
+            
+            # Buscar botón "Siguiente" en la paginación
+            # 🆕 Buscar específicamente en el contenedor de paginación
+            try:
+                paginacion = driver.find_element(By.CSS_SELECTOR, ".pagination, .pager, [class*='pagin']")
+                botones = paginacion.find_elements(By.TAG_NAME, "a")
+                btn_siguiente = None
+                for btn in botones:
+                    texto = btn.text.strip().lower()
+                    if 'siguiente' in texto or 'next' in texto or '»' in texto:
+                        btn_siguiente = btn
+                        break
+                
+                if btn_siguiente:
                     print(f"   🔄 Yendo a página {pagina_actual + 1}...")
                     clic_javascript(driver, btn_siguiente)
                     pagina_actual += 1
                 else:
-                    print(f"   🏁 Última página alcanzada")
+                    print(f"   🏁 No hay botón siguiente")
                     break
-            else:
-                print(f"   🏁 No hay más páginas")
+            except Exception as e:
+                print(f"   🏁 No se encontró paginación: {e}")
                 break
 
-        print(f"\n📊 Total de jugadores extraídos: {len(todos_jugadores)}")
+        print(f"\n📊 Total de jugadores únicos extraídos: {len(todos_jugadores)}")
 
         # Ordenar por HR descendente
         todos_jugadores.sort(key=lambda x: x['hr'], reverse=True)
@@ -139,7 +150,7 @@ def main():
             print(f"   #{i} {j['nombre']} ({j['equipo']}) - {j['hr']} HR")
 
         # Guardar
-        contenido = f"// Test v5 - {time.strftime('%Y-%m-%d %H:%M:%S')}\nexport const TEST_LIDERES = {todos_jugadores[:5]};\n"
+        contenido = f"// Test v6 - {time.strftime('%Y-%m-%d %H:%M:%S')}\nexport const TEST_LIDERES = {todos_jugadores[:5]};\n"
         
         url = f"https://api.github.com/repos/{REPO}/contents/{FILE}"
         headers = {"Authorization": f"token {TOKEN}"}
@@ -147,7 +158,7 @@ def main():
         sha = resp.json().get('sha') if resp.status_code == 200 else None
         
         data = {
-            "message": "🤖 Test bot simple v5 (con paginación)",
+            "message": "🤖 Test bot simple v6 (con límite de páginas)",
             "content": base64.b64encode(contenido.encode()).decode(),
         }
         if sha:
