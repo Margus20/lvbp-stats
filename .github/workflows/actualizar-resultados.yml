@@ -30,4 +30,4 @@ jobs:
       - name: Ejecutar extractor de resultados
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python bot/bot_resultados.py
+        run: python bot_resultados_simple.py
