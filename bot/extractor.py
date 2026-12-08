@@ -1,10 +1,9 @@
 # ==========================================
-# EXTRACTOR: leer filas de la tabla
+# EXTRACTOR: leer filas de la tabla con Playwright
 # ==========================================
 import re
 import time
 from bs4 import BeautifulSoup
-from selenium.webdriver.common.by import By
 from .config import MAPA_EQUIPOS, PALABRAS_EQUIPO
 from .helpers import (
     normalizar, es_palabra_equipo, limpiar_nombre,
@@ -14,12 +13,12 @@ from .helpers import (
 MAX_PAGINAS = 5  # Límite de seguridad para evitar bucles infinitos
 
 
-def extraer_jugadores_pagina(driver, idx_valor):
+def extraer_jugadores_pagina(page, idx_valor):
     """
-    Extrae todos los jugadores de la página actual.
+    Extrae todos los jugadores de la página actual usando BeautifulSoup.
     Devuelve una lista de diccionarios con nombre, equipo, valor.
     """
-    soup = BeautifulSoup(driver.page_source, 'html.parser')
+    soup = BeautifulSoup(page.content(), 'html.parser')
     tablas = soup.find_all('table')
     if not tablas:
         return []
@@ -105,30 +104,33 @@ def identificar_equipo(equipo_raw):
     return 'leones', 'CAR'
 
 
-def hay_siguiente_pagina(driver):
+def hay_siguiente_pagina(page):
     """
     Busca el botón "Siguiente" en la paginación.
-    Devuelve el elemento si existe, None si no.
+    Devuelve el locator si existe, None si no.
     """
     try:
-        # Buscar en contenedores de paginación típicos
-        paginadores = driver.find_elements(By.CSS_SELECTOR, ".pagination, .pager, [class*='pagin']")
-        for pag in paginadores:
-            botones = pag.find_elements(By.TAG_NAME, "a")
-            for btn in botones:
-                texto = btn.text.strip().lower()
+        # Buscar enlaces con texto "Siguiente", "Next" o "»"
+        botones = page.locator("a").all()
+        for btn in botones:
+            try:
+                texto = btn.inner_text().strip().lower()
                 if 'siguiente' in texto or 'next' in texto or '»' in texto:
                     # Verificar que no esté deshabilitado
-                    if 'disabled' not in btn.get_attribute('class').lower():
+                    clase = btn.get_attribute('class') or ''
+                    if 'disabled' not in clase.lower():
                         return btn
+            except Exception:
+                continue
     except Exception:
         pass
     return None
 
 
-def extraer_todos_los_jugadores(driver, idx_valor, nombre_categoria):
+def extraer_todos_los_jugadores(page, idx_valor, nombre_categoria):
     """
-    Navega todas las páginas y extrae todos los jugadores.
+    Navega TODAS las páginas y extrae todos los jugadores.
+    🆕 SIEMPRE navega todas las páginas, sin importar si se ordenó o no.
     Devuelve la lista completa sin duplicados.
     """
     todos_jugadores = []
@@ -137,7 +139,7 @@ def extraer_todos_los_jugadores(driver, idx_valor, nombre_categoria):
 
     while pagina_actual <= MAX_PAGINAS:
         print(f"   📄 Extrayendo página {pagina_actual}...")
-        jugadores_pagina = extraer_jugadores_pagina(driver, idx_valor)
+        jugadores_pagina = extraer_jugadores_pagina(page, idx_valor)
         print(f"      ✅ {len(jugadores_pagina)} jugadores extraídos")
 
         # Filtrar duplicados
@@ -156,12 +158,16 @@ def extraer_todos_los_jugadores(driver, idx_valor, nombre_categoria):
             break
 
         # Buscar botón "Siguiente"
-        btn_siguiente = hay_siguiente_pagina(driver)
+        btn_siguiente = hay_siguiente_pagina(page)
         if btn_siguiente:
             print(f"      🔄 Yendo a página {pagina_actual + 1}...")
-            from .navegador import clic_javascript
-            clic_javascript(driver, btn_siguiente)
-            pagina_actual += 1
+            try:
+                btn_siguiente.click(timeout=5000)
+                time.sleep(2)
+                pagina_actual += 1
+            except Exception as e:
+                print(f"      ⚠️ Error al ir a siguiente página: {e}")
+                break
         else:
             print(f"      🏁 No hay botón siguiente")
             break
