@@ -1,63 +1,65 @@
 # ==========================================
-# NAVEGADOR: abrir Chrome y hacer clics
+# NAVEGADOR: Playwright con comportamiento humano
 # ==========================================
+import random
 import time
 from bs4 import BeautifulSoup
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait, Select
-from selenium.webdriver.support import expected_conditions as EC
+from playwright.sync_api import sync_playwright
 from .helpers import normalizar
+
+# Estado global del navegador (para mantener referencia)
+_ESTADO = {}
 
 
 def iniciar_driver():
-    """Abre Chrome en modo headless y devuelve el driver."""
-    options = Options()
-    options.add_argument("--headless")
-    options.add_argument("--no-sandbox")
-    options.add_argument("--disable-dev-shm-usage")
-    options.add_argument("--disable-gpu")
-    options.add_argument("--window-size=1920,1080")
-    driver = webdriver.Chrome(options=options)
-    print("🌐 Chrome iniciado")
-    return driver
+    """Inicia Playwright y retorna el objeto page."""
+    pw = sync_playwright().start()
+    browser = pw.chromium.launch(
+        headless=True,
+        args=['--no-sandbox', '--disable-dev-shm-usage']
+    )
+    page = browser.new_page(viewport={'width': 1920, 'height': 1080})
+    _ESTADO['pw'] = pw
+    _ESTADO['browser'] = browser
+    _ESTADO['page'] = page
+    print("🌐 Playwright + Chromium iniciado")
+    return page
 
 
-def cerrar_driver(driver):
-    """Cierra el navegador de forma segura."""
+def cerrar_driver(page):
+    """Cierra Playwright de forma segura."""
     try:
-        driver.quit()
-        print("🌐 Chrome cerrado")
+        browser = _ESTADO.get('browser')
+        pw = _ESTADO.get('pw')
+        if browser:
+            browser.close()
+        if pw:
+            pw.stop()
+        print("🌐 Playwright cerrado")
     except Exception as e:
         print(f"   (aviso al cerrar: {e})")
 
 
-def abrir_pagina(driver, url):
+def abrir_pagina(page, url):
     """Navega a la URL y espera a que cargue la tabla."""
     print(f"📡 Conectando a {url}...")
-    driver.get(url)
-    WebDriverWait(driver, 15).until(
-        EC.presence_of_element_located((By.TAG_NAME, "table"))
-    )
+    page.goto(url, wait_until='networkidle', timeout=30000)
+    page.wait_for_selector('table', timeout=15000)
     time.sleep(2)
-    cerrar_banners(driver)
+    cerrar_banners(page)
+    activar_minimos_legales(page)
 
 
-def cerrar_banners(driver):
-    """
-    Intenta cerrar cualquier banner de cookies o modal
-    que bloquee los clics (causa del error 'click intercepted').
-    """
+def cerrar_banners(page):
+    """Intenta cerrar banners de cookies que bloqueen la página."""
+    posibles = ['aceptar', 'accept', 'acepto', 'permitir', 'de acuerdo', 'ok']
     try:
-        posibles = ['aceptar', 'accept', 'acepto', 'permitir', 'de acuerdo', 'ok']
-        botones = driver.find_elements(By.CSS_SELECTOR, "button, a, span, div[role='button']")
-        for btn in botones:
+        for btn in page.locator("button, a").all():
             try:
-                texto = btn.text.lower().strip()
+                texto = btn.inner_text().lower().strip()
                 if texto and len(texto) < 30 and any(p in texto for p in posibles):
-                    driver.execute_script("arguments[0].click();", btn)
-                    print(f"   🧹 Cerrado banner: '{btn.text}'")
+                    btn.click(timeout=3000)
+                    print(f"   🧹 Cerrado banner: '{btn.inner_text()}'")
                     time.sleep(1)
                     return True
             except Exception:
@@ -67,59 +69,90 @@ def cerrar_banners(driver):
     return False
 
 
-def clic_javascript(driver, elemento):
-    """
-    Hace clic usando JavaScript, ignorando overlays invisibles.
-    Esto evita el error 'element click intercepted'.
-    """
-    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", elemento)
-    time.sleep(0.5)
-    driver.execute_script("arguments[0].click();", elemento)
-    time.sleep(2)
+def activar_minimos_legales(page):
+    """Activa el checkbox 'Con Mínimos Legales' si no está activado."""
+    try:
+        checkboxes = page.locator("input[type='checkbox']").all()
+        for cb in checkboxes:
+            try:
+                if cb.is_checked():
+                    continue
+                parent_text = cb.evaluate(
+                    "el => (el.closest('label')?.innerText || el.parentElement?.innerText || '').toLowerCase()"
+                )
+                if 'mínimo' in parent_text or 'minimo' in parent_text:
+                    cb.click(timeout=3000)
+                    print("   ✅ Activado 'Con Mínimos Legales'")
+                    time.sleep(1)
+                    return True
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return False
 
 
-def hacer_clic_en_pestana(driver, nombre_pestana):
+def clic_humano(page, locator):
+    """
+    Simula un clic humano: scroll, pausa, clic, espera.
+    Playwright ya maneja el clic como un usuario real.
+    """
+    try:
+        locator.scroll_into_view_if_needed(timeout=5000)
+        time.sleep(random.uniform(0.3, 0.7))
+        locator.click(timeout=10000)
+        time.sleep(random.uniform(2.0, 3.0))
+        return True
+    except Exception as e:
+        print(f"   ⚠️ Error en clic: {e}")
+        return False
+
+
+def hacer_clic_en_pestana(page, nombre_pestana):
     """Busca y hace clic en una pestaña (Bateo, Pitcheo, etc.)."""
     print(f"🔍 Buscando pestaña '{nombre_pestana}'...")
-    tabs = driver.find_elements(By.CSS_SELECTOR, "a, button, [role='tab'], .nav-link")
-    for tab in tabs:
-        if nombre_pestana.lower() in tab.text.lower():
-            clic_javascript(driver, tab)
-            print(f"   ✅ Clic en: '{tab.text}'")
+    try:
+        loc = page.get_by_text(nombre_pestana, exact=False).first
+        if clic_humano(page, loc):
+            print(f"   ✅ Clic en: '{nombre_pestana}'")
             return True
+    except Exception:
+        pass
     print(f"   ⚠️ No se encontró '{nombre_pestana}'")
     return False
 
 
-def cambiar_a_pitcheo(driver):
+def cambiar_a_pitcheo(page):
     """Busca el dropdown de categorías y selecciona Pitcheo."""
     print("🔄 Buscando dropdown para cambiar a Pitcheo...")
-    selects = driver.find_elements(By.TAG_NAME, "select")
-    for select_elem in selects:
-        options = select_elem.find_elements(By.TAG_NAME, "option")
-        for option in options:
-            if 'pitcheo' in option.text.lower() or 'pitching' in option.text.lower():
-                Select(select_elem).select_by_visible_text(option.text)
+    try:
+        for sel in page.locator("select").all():
+            try:
+                sel.select_option(label="Pitcheo")
                 time.sleep(3)
                 print("   ✅ Dropdown cambiado a Pitcheo")
                 return True
+            except Exception:
+                continue
+    except Exception:
+        pass
     print("   ⚠️ No se encontró el dropdown de Pitcheo")
     return False
 
 
-def buscar_th_por_abreviatura(driver, abreviatura):
+def buscar_th_por_abreviatura(page, abreviatura):
     """
     Busca el <th> cuyo texto coincida con la abreviatura.
-    Devuelve (elemento_th, indice) o (None, -1) si no lo encuentra.
+    Devuelve (locator, indice) o (None, -1).
     """
     # Scroll horizontal para ver todas las columnas
-    driver.execute_script("""
-        var c = document.querySelector('.table-responsive') || document.querySelector('table') || document.body;
+    page.evaluate("""
+        var c = document.querySelector('.table-responsive') || document.querySelector('table');
         if (c) c.scrollLeft = c.scrollWidth;
     """)
     time.sleep(1.5)
 
-    soup = BeautifulSoup(driver.page_source, 'html.parser')
+    soup = BeautifulSoup(page.content(), 'html.parser')
     ths = soup.find_all('th')
     indice = -1
     for i, th in enumerate(ths):
@@ -136,18 +169,13 @@ def buscar_th_por_abreviatura(driver, abreviatura):
     if indice == -1:
         return None, -1
 
-    ths_selenium = driver.find_elements(By.TAG_NAME, "th")
-    if indice >= len(ths_selenium):
-        return None, -1
-    return ths_selenium[indice], indice
+    loc = page.locator("th").nth(indice)
+    return loc, indice
 
 
-def verificar_ordenamiento(driver, indice_columna, menor_es_mejor):
-    """
-    Lee los valores de la columna objetivo en las primeras filas
-    y verifica si están ordenados correctamente.
-    """
-    soup = BeautifulSoup(driver.page_source, 'html.parser')
+def verificar_ordenamiento(page, indice_columna, menor_es_mejor):
+    """Verifica si la tabla está ordenada correctamente."""
+    soup = BeautifulSoup(page.content(), 'html.parser')
     tablas = soup.find_all('table')
     if not tablas:
         return False
@@ -173,30 +201,30 @@ def verificar_ordenamiento(driver, indice_columna, menor_es_mejor):
     return valores[0] >= max(valores[1:])
 
 
-def ordenar_columna(driver, abreviatura, menor_es_mejor=False, max_intentos=3):
+def ordenar_columna(page, abreviatura, menor_es_mejor=False, max_intentos=5):
     """
-    Hace clic en la columna objetivo y verifica que se ordenó bien.
-    Si no se ordenó, reintenta hasta max_intentos veces.
-    Devuelve True si logró ordenar, False si no.
+    Hace clic en la columna objetivo con Playwright.
+    Reintenta hasta max_intentos veces si no se ordena.
     """
-    th, indice = buscar_th_por_abreviatura(driver, abreviatura)
+    th, indice = buscar_th_por_abreviatura(page, abreviatura)
     if th is None:
         print(f"   ❌ No se encontró columna '{abreviatura}'")
         return False
 
-    # Scroll de vuelta al inicio para ver las filas ordenadas
-    driver.execute_script("window.scrollTo(0, 0);")
+    page.evaluate("window.scrollTo(0, 0);")
     time.sleep(1)
 
     for intento in range(1, max_intentos + 1):
         print(f"   🎯 Intento {intento}: clic en '{abreviatura}'")
-        clic_javascript(driver, th)
+        if not clic_humano(page, th):
+            time.sleep(1)
+            continue
 
-        if verificar_ordenamiento(driver, indice, menor_es_mejor):
+        if verificar_ordenamiento(page, indice, menor_es_mejor):
             print(f"   ✅ Tabla ordenada correctamente")
             return True
         print(f"   ⚠️ No se ordenó, reintentando...")
-        time.sleep(1)
+        time.sleep(random.uniform(1.5, 2.5))
 
     print(f"   ❌ No se pudo ordenar tras {max_intentos} intentos")
     return False
