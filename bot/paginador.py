@@ -4,26 +4,24 @@
 from .categorias import CATEGORIAS
 from .navegador import (
     hacer_clic_en_pestana, cambiar_a_pitcheo,
-    buscar_th_por_abreviatura, ordenar_columna
+    buscar_th_por_abreviatura, ordenar_columna, abrir_pagina
 )
 from .extractor import extraer_todos_los_jugadores
 from .helpers import ordenar_y_tomar_top3, categoria_sospechosa
+from .config import URL_LVBP
 
 
-def obtener_todos_los_lideres(driver):
+def obtener_todos_los_lideres(page):
     """
     Recorre todas las categorías, ordena, extrae y devuelve
     el diccionario final con los Top 3 de cada una.
+    🆕 Recarga la página entre categorías para evitar estado sucio.
+    🆕 SIEMPRE extrae todas las páginas, aunque no se ordene.
     """
     todos_los_lideres = {}
     sospechosas = []
-    pestana_actual = 'Bateo'
 
-    # 1. Empezar en la pestaña Bateo
-    print("\n🏏 Iniciando en pestaña Bateo...")
-    hacer_clic_en_pestana(driver, 'Bateo')
-
-    # 2. Recorrer cada categoría definida en categorias.py
+    # 1. Recorrer cada categoría definida en categorias.py
     for clave_cat, datos in CATEGORIAS.items():
         pestana = datos['pestana']
         columna = datos['columna']
@@ -31,27 +29,29 @@ def obtener_todos_los_lideres(driver):
 
         print(f"\n➡️ Procesando: {clave_cat.upper()} ({columna})")
 
-        # Cambiar de pestaña si es necesario
-        if pestana != pestana_actual:
-            if pestana == 'Pitcheo':
-                print("⚾ Cambiando a Pitcheo...")
-                cambiar_a_pitcheo(driver)
-            else:
-                hacer_clic_en_pestana(driver, pestana)
-            pestana_actual = pestana
+        # 🆕 Recargar la página para empezar limpio
+        print(f"   🔄 Recargando página...")
+        abrir_pagina(page, URL_LVBP)
+
+        # Cambiar a la pestaña correcta
+        if pestana == 'Pitcheo':
+            print("   ⚾ Cambiando a Pitcheo...")
+            cambiar_a_pitcheo(page)
+        else:
+            hacer_clic_en_pestana(page, 'Bateo')
 
         # Buscar la columna y su índice
-        th, idx_valor = buscar_th_por_abreviatura(driver, columna)
+        th, idx_valor = buscar_th_por_abreviatura(page, columna)
         if th is None:
             print(f"   ❌ No se encontró columna '{columna}'. Saltando.")
             continue
 
         # Ordenar la columna (con reintentos automáticos)
-        if not ordenar_columna(driver, columna, menor_es_mejor):
+        if not ordenar_columna(page, columna, menor_es_mejor):
             print(f"   ⚠️ No se pudo ordenar '{columna}'. Usando datos tal cual.")
 
-        # Extraer jugadores de TODAS las páginas (paginación)
-        jugadores = extraer_todos_los_jugadores(driver, idx_valor, clave_cat)
+        # 🆕 Extraer jugadores de TODAS las páginas (siempre, ordenado o no)
+        jugadores = extraer_todos_los_jugadores(page, idx_valor, clave_cat)
 
         # Tomar el Top 3 ordenado matemáticamente
         top3 = ordenar_y_tomar_top3(jugadores, menor_es_mejor)
