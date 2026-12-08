@@ -1,6 +1,7 @@
 # ==========================================
 # EXTRACTOR DE RESULTADOS LVBP (Playwright)
-# Versión mejorada con diagnóstico detallado
+# Usa page.content() para evitar problemas
+# de inyección dinámica de HTML
 # ==========================================
 import time
 import re
@@ -68,11 +69,11 @@ def ir_dia_anterior(page):
     return False
 
 
-def extraer_tarjeta(html_tarjeta, indice=0):
-    """Extrae los datos de una tarjeta de juego con diagnóstico."""
+def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
+    """Extrae los datos de una tarjeta de juego desde HTML completo."""
     soup = BeautifulSoup(html_tarjeta, 'html.parser')
 
-    # Verificar que tenga tabla (si no, no es tarjeta de juego)
+    # Verificar que tenga tabla
     tabla = soup.find('table')
     if not tabla:
         print(f"   ⚠️ Tarjeta {indice+1}: no tiene tabla, saltando")
@@ -114,18 +115,17 @@ def extraer_tarjeta(html_tarjeta, indice=0):
     
     if not v_nom or not l_nom:
         print(f"   ⚠️ Tarjeta {indice+1}: no se pudieron leer los equipos")
+        print(f"      Fila 1 HTML: {filas[0]}")
+        print(f"      Fila 2 HTML: {filas[1]}")
         return None
 
-    # Mapear nombres (buscar coincidencia parcial)
+    # Mapear nombres
     def mapear_equipo(nombre):
-        # Buscar coincidencia exacta primero
         if nombre in MAPA_EQUIPOS:
             return MAPA_EQUIPOS[nombre]
-        # Buscar coincidencia parcial
         for clave, valor in MAPA_EQUIPOS.items():
             if clave.lower() in nombre.lower() or nombre.lower() in clave.lower():
                 return valor
-        # Si no encuentra, devolver el nombre en minúsculas
         return nombre.lower()
 
     v_clave = mapear_equipo(v_nom)
@@ -157,7 +157,7 @@ def extraer_tarjeta(html_tarjeta, indice=0):
 
 
 def extraer_juegos_de_ayer(page):
-    """Retrocede a ayer y extrae sus juegos."""
+    """Retrocede a ayer y extrae sus juegos usando page.content()."""
     if not ir_dia_anterior(page):
         print("   ⚠️ No se pudo retroceder al dia anterior")
         return [], ''
@@ -169,29 +169,28 @@ def extraer_juegos_de_ayer(page):
     if n == 0:
         return [], fecha_ayer
     
-    juegos = []
-    contenedores = page.locator(".p-2.border.rounded.bg-light").all()
+    # 🆕 Obtener TODO el HTML de la página y buscar las tarjetas con BeautifulSoup
+    html_completo = page.content()
+    soup = BeautifulSoup(html_completo, 'html.parser')
     
-    for i, tar in enumerate(contenedores):
+    # Buscar todos los contenedores de tarjetas
+    tarjetas = soup.find_all('div', class_='p-2 border rounded bg-light')
+    print(f"   🔍 Encontradas {len(tarjetas)} tarjetas en el HTML completo")
+    
+    juegos = []
+    for i, tarjeta in enumerate(tarjetas):
         try:
-            html = tar.evaluate('el => el.outerHTML')
-            # Diagnóstico: mostrar primeros 200 chars del HTML
+            # Diagnóstico: mostrar primeros 300 chars del HTML de la tarjeta
             if i == 0:
-                print(f"   🔍 HTML de la primera tarjeta (primeros 200 chars):")
-                print(f"      {html[:200]}...")
+                print(f"   📄 HTML de la primera tarjeta (primeros 300 chars):")
+                print(f"      {str(tarjeta)[:300]}...")
             
-            j = extraer_tarjeta(html, i)
+            j = extraer_tarjeta_desde_html(str(tarjeta), i)
             if j:
                 j['fecha'] = fecha_ayer
                 juegos.append(j)
         except Exception as e:
             print(f"   ⚠️ Error extrayendo tarjeta {i+1}: {e}")
-            # Mostrar el HTML crudo para diagnóstico
-            try:
-                html = tar.evaluate('el => el.outerHTML')
-                print(f"      HTML crudo: {html[:300]}")
-            except:
-                pass
     
     return juegos, fecha_ayer
 
