@@ -20,40 +20,49 @@ def clic_javascript(driver, elemento):
     time.sleep(2)
 
 
-def verificar_ordenamiento(driver, columna_idx, ascendente=False):
-    """
-    Verifica si la tabla está ordenada correctamente.
-    Retorna True si el primer valor es el mayor (o menor si ascendente=True).
-    """
+def extraer_jugadores_pagina(driver, hr_idx):
+    """Extrae todos los jugadores de la página actual."""
     table = driver.find_element(By.TAG_NAME, "table")
     rows = table.find_elements(By.TAG_NAME, "tr")[1:]
     
-    if len(rows) < 2:
-        return False
-    
-    valores = []
-    for row in rows[:10]:
+    jugadores = []
+    for row in rows:
         cells = row.find_elements(By.TAG_NAME, "td")
-        if len(cells) > columna_idx:
-            val = cells[columna_idx].text.strip()
-            try:
-                valores.append(float(val.replace(',', '.')))
-            except:
-                pass
+        if len(cells) >= 9:
+            nombre = cells[0].text.strip()
+            equipo = cells[1].text.strip()
+            hr = cells[hr_idx].text.strip()
+
+            # Limpiar nombre (quitar posición pegada)
+            for pos in ['RF', 'LF', 'CF', '1B', '2B', '3B', 'SS', 'C', 'DH', 'P']:
+                if nombre.endswith(pos):
+                    nombre = nombre[:-len(pos)].strip()
+
+            # Saltar filas vacías o de resumen
+            if nombre and hr and hr.isdigit() and len(nombre) > 3:
+                jugadores.append({
+                    'nombre': nombre,
+                    'equipo': equipo,
+                    'hr': int(hr)
+                })
     
-    if len(valores) < 2:
-        return False
-    
-    if ascendente:
-        # Para efectividad: el primero debe ser el menor
-        return valores[0] <= min(valores[1:5])
-    else:
-        # Para HR: el primero debe ser el mayor
-        return valores[0] >= max(valores[1:5])
+    return jugadores
+
+
+def hay_siguiente_pagina(driver):
+    """Verifica si hay botón 'Siguiente' disponible."""
+    try:
+        botones = driver.find_elements(By.CSS_SELECTOR, "a, button")
+        for btn in botones:
+            if 'siguiente' in btn.text.lower() or 'next' in btn.text.lower():
+                return btn
+    except:
+        pass
+    return None
 
 
 def main():
-    print("🚀 Bot simple v4 (con verificación)")
+    print("🚀 Bot simple v5 (con paginación)")
 
     options = Options()
     options.add_argument("--headless")
@@ -67,6 +76,7 @@ def main():
         WebDriverWait(driver, 15).until(EC.presence_of_element_located((By.TAG_NAME, "table")))
         time.sleep(2)
 
+        # Clic en pestaña Bateo
         tabs = driver.find_elements(By.CSS_SELECTOR, "a, button, [role='tab'], .nav-link")
         for tab in tabs:
             if 'bateo' in tab.text.lower():
@@ -86,52 +96,50 @@ def main():
             print("❌ No se encontró columna HR")
             return
 
-        # Hacer clic hasta que se ordene (máximo 3 intentos)
-        print(f"🎯 Ordenando columna HR (índice {hr_idx})...")
-        for intento in range(1, 4):
-            clic_javascript(driver, ths[hr_idx])
-            print(f"   Intento {intento}: clic en HR")
+        # Ordenar por HR (doble clic)
+        print(f"🎯 Ordenando columna HR...")
+        clic_javascript(driver, ths[hr_idx])
+        time.sleep(1)
+        clic_javascript(driver, ths[hr_idx])
+        print(f"   ✅ Tabla ordenada")
+
+        # 🆕 Navegar todas las páginas y extraer jugadores
+        todos_jugadores = []
+        pagina_actual = 1
+        
+        while True:
+            print(f"\n📄 Extrayendo página {pagina_actual}...")
+            jugadores_pagina = extraer_jugadores_pagina(driver, hr_idx)
+            print(f"   ✅ {len(jugadores_pagina)} jugadores extraídos")
+            todos_jugadores.extend(jugadores_pagina)
+
+            # Buscar botón "Siguiente"
+            btn_siguiente = hay_siguiente_pagina(driver)
             
-            if verificar_ordenamiento(driver, hr_idx, ascendente=False):
-                print(f"   ✅ Tabla ordenada correctamente")
-                break
+            if btn_siguiente:
+                # Verificar si el botón está habilitado (no desactivado)
+                if 'disabled' not in btn_siguiente.get_attribute('class').lower():
+                    print(f"   🔄 Yendo a página {pagina_actual + 1}...")
+                    clic_javascript(driver, btn_siguiente)
+                    pagina_actual += 1
+                else:
+                    print(f"   🏁 Última página alcanzada")
+                    break
             else:
-                print(f"   ⚠️ Tabla no ordenada, reintentando...")
-                time.sleep(1)
+                print(f"   🏁 No hay más páginas")
+                break
 
-        # Extraer datos
-        table = driver.find_element(By.TAG_NAME, "table")
-        rows = table.find_elements(By.TAG_NAME, "tr")[1:]
-        print(f"\n🔎 Total de filas: {len(rows)}")
+        print(f"\n📊 Total de jugadores extraídos: {len(todos_jugadores)}")
 
-        jugadores = []
-        for row in rows[:35]:
-            cells = row.find_elements(By.TAG_NAME, "td")
-            if len(cells) >= 9:
-                nombre = cells[0].text.strip()
-                equipo = cells[1].text.strip()
-                hr = cells[hr_idx].text.strip()
+        # Ordenar por HR descendente
+        todos_jugadores.sort(key=lambda x: x['hr'], reverse=True)
 
-                # Limpiar nombre
-                for pos in ['RF', 'LF', 'CF', '1B', '2B', '3B', 'SS', 'C', 'DH', 'P']:
-                    if nombre.endswith(pos):
-                        nombre = nombre[:-len(pos)].strip()
-
-                if nombre and hr and hr.isdigit() and len(nombre) > 3:
-                    jugadores.append({
-                        'nombre': nombre,
-                        'equipo': equipo,
-                        'hr': int(hr)
-                    })
-
-        jugadores.sort(key=lambda x: x['hr'], reverse=True)
-
-        print(f"\n📊 Top 5 jonrones:")
-        for i, j in enumerate(jugadores[:5], 1):
+        print(f"\n🏆 Top 5 jonrones:")
+        for i, j in enumerate(todos_jugadores[:5], 1):
             print(f"   #{i} {j['nombre']} ({j['equipo']}) - {j['hr']} HR")
 
         # Guardar
-        contenido = f"// Test v4 - {time.strftime('%Y-%m-%d %H:%M:%S')}\nexport const TEST_LIDERES = {jugadores[:5]};\n"
+        contenido = f"// Test v5 - {time.strftime('%Y-%m-%d %H:%M:%S')}\nexport const TEST_LIDERES = {todos_jugadores[:5]};\n"
         
         url = f"https://api.github.com/repos/{REPO}/contents/{FILE}"
         headers = {"Authorization": f"token {TOKEN}"}
@@ -139,7 +147,7 @@ def main():
         sha = resp.json().get('sha') if resp.status_code == 200 else None
         
         data = {
-            "message": "🤖 Test bot simple v4",
+            "message": "🤖 Test bot simple v5 (con paginación)",
             "content": base64.b64encode(contenido.encode()).decode(),
         }
         if sha:
