@@ -1,10 +1,6 @@
 # ==========================================
 # EXTRACTOR DE RESULTADOS LVBP (Playwright)
-# Extrae resultados de AYER. Si no hubo juegos,
-# genera una tarjeta especial "sin_juegos".
-# Maneja: suspendidos, pospuestos, doble
-# cartelera, extra innings, sin salvador,
-# dias de descanso y pausas navidenas.
+# Versión mejorada con diagnóstico detallado
 # ==========================================
 import time
 import re
@@ -17,11 +13,16 @@ from bs4 import BeautifulSoup
 URL = "https://stats.lvbp.com/resultados.php"
 
 MAPA_EQUIPOS = {
-    'Tiburones': 'tiburones', 'Bravos': 'bravos',
-    'Cardenales': 'cardenales', 'Águilas': 'aguilas',
-    'Aguilas': 'aguilas', 'Caribes': 'caribes',
-    'Leones': 'leones', 'Navegantes': 'navegantes',
-    'Tigres': 'tigres',
+    'Tiburones': 'tiburones', 'Tiburones de La Guaira': 'tiburones',
+    'Bravos': 'bravos', 'Bravos de Margarita': 'bravos',
+    'Cardenales': 'cardenales', 'Cardenales de Lara': 'cardenales',
+    'Águilas': 'aguilas', 'Aguilas': 'aguilas',
+    'Águilas del Zulia': 'aguilas', 'Aguilas del Zulia': 'aguilas',
+    'Caribes': 'caribes', 'Caribes de Anzoátegui': 'caribes',
+    'Caribes de Anzoategui': 'caribes',
+    'Leones': 'leones', 'Leones del Caracas': 'leones',
+    'Navegantes': 'navegantes', 'Navegantes del Magallanes': 'navegantes',
+    'Tigres': 'tigres', 'Tigres de Aragua': 'tigres',
 }
 
 
@@ -67,10 +68,22 @@ def ir_dia_anterior(page):
     return False
 
 
-def extraer_tarjeta(html_tarjeta):
-    """Extrae los datos de una tarjeta de juego."""
+def extraer_tarjeta(html_tarjeta, indice=0):
+    """Extrae los datos de una tarjeta de juego con diagnóstico."""
     soup = BeautifulSoup(html_tarjeta, 'html.parser')
 
+    # Verificar que tenga tabla (si no, no es tarjeta de juego)
+    tabla = soup.find('table')
+    if not tabla:
+        print(f"   ⚠️ Tarjeta {indice+1}: no tiene tabla, saltando")
+        return None
+    
+    filas = tabla.find_all('tr')
+    if len(filas) < 2:
+        print(f"   ⚠️ Tarjeta {indice+1}: menos de 2 filas, saltando")
+        return None
+
+    # Estado
     estado = 'Desconocido'
     es = soup.find('span', string=re.compile(
         r'Finalizado|Suspendido|Pospuesto|En vivo|Postponed|Suspended',
@@ -78,19 +91,13 @@ def extraer_tarjeta(html_tarjeta):
     if es:
         estado = es.get_text(strip=True)
 
+    # Inning
     innings = 9
     ins = soup.find('span', string=re.compile(r'Inning\s+\d+', re.IGNORECASE))
     if ins:
         m = re.search(r'Inning\s+(\d+)', ins.get_text(strip=True), re.IGNORECASE)
         if m:
             innings = int(m.group(1))
-
-    tabla = soup.find('table')
-    if not tabla:
-        return None
-    filas = tabla.find_all('tr')
-    if len(filas) < 2:
-        return None
 
     def leer_equipo(fila):
         c = fila.find_all('td')
@@ -104,9 +111,27 @@ def extraer_tarjeta(html_tarjeta):
 
     v_nom, v_r, v_h, v_e = leer_equipo(filas[0])
     l_nom, l_r, l_h, l_e = leer_equipo(filas[1])
+    
     if not v_nom or not l_nom:
+        print(f"   ⚠️ Tarjeta {indice+1}: no se pudieron leer los equipos")
         return None
 
+    # Mapear nombres (buscar coincidencia parcial)
+    def mapear_equipo(nombre):
+        # Buscar coincidencia exacta primero
+        if nombre in MAPA_EQUIPOS:
+            return MAPA_EQUIPOS[nombre]
+        # Buscar coincidencia parcial
+        for clave, valor in MAPA_EQUIPOS.items():
+            if clave.lower() in nombre.lower() or nombre.lower() in clave.lower():
+                return valor
+        # Si no encuentra, devolver el nombre en minúsculas
+        return nombre.lower()
+
+    v_clave = mapear_equipo(v_nom)
+    l_clave = mapear_equipo(l_nom)
+
+    # Pitchers
     pg = pp = ps = ''
     for div in soup.find_all('div', class_='col-12'):
         t = div.get_text(strip=True)
@@ -118,10 +143,12 @@ def extraer_tarjeta(html_tarjeta):
             ps = t.replace('S:', '').strip()
 
     finalizado = estado.lower() in ['finalizado', 'finished', 'final']
+    
+    print(f"   ✅ Tarjeta {indice+1}: {v_nom} ({v_r}) vs {l_nom} ({l_r}) - {estado}")
+    
     return {
         'tipo': 'juego', 'fecha': '',
-        'visitante': MAPA_EQUIPOS.get(v_nom, v_nom.lower()),
-        'local': MAPA_EQUIPOS.get(l_nom, l_nom.lower()),
+        'visitante': v_clave, 'local': l_clave,
         'scoreVisitante': v_r, 'scoreLocal': l_r,
         'innings': innings, 'finalizado': finalizado,
         'pitcherGanador': pg, 'pitcherPerdedor': pp,
@@ -130,27 +157,42 @@ def extraer_tarjeta(html_tarjeta):
 
 
 def extraer_juegos_de_ayer(page):
-    """Retrocede a ayer y extrae sus juegos, o devuelve vacio."""
+    """Retrocede a ayer y extrae sus juegos."""
     if not ir_dia_anterior(page):
         print("   ⚠️ No se pudo retroceder al dia anterior")
         return [], ''
+    
     fecha_ayer = leer_fecha_actual(page)
     n = contar_juegos(page)
-    print(f"   📅 Ayer: '{fecha_ayer}' con {n} juegos")
+    print(f"   📅 Ayer: '{fecha_ayer}' con {n} contenedores detectados")
+    
     if n == 0:
         return [], fecha_ayer
+    
     juegos = []
-    for i, tar in enumerate(page.locator(".p-2.border.rounded.bg-light").all()):
+    contenedores = page.locator(".p-2.border.rounded.bg-light").all()
+    
+    for i, tar in enumerate(contenedores):
         try:
             html = tar.evaluate('el => el.outerHTML')
-            j = extraer_tarjeta(html)
+            # Diagnóstico: mostrar primeros 200 chars del HTML
+            if i == 0:
+                print(f"   🔍 HTML de la primera tarjeta (primeros 200 chars):")
+                print(f"      {html[:200]}...")
+            
+            j = extraer_tarjeta(html, i)
             if j:
                 j['fecha'] = fecha_ayer
                 juegos.append(j)
-                print(f"   ✅ Juego {i+1}: {j['visitante']} {j['scoreVisitante']} "
-                      f"- {j['local']} {j['scoreLocal']} ({j['estado']})")
         except Exception as e:
-            print(f"   ⚠️ Error tarjeta {i+1}: {e}")
+            print(f"   ⚠️ Error extrayendo tarjeta {i+1}: {e}")
+            # Mostrar el HTML crudo para diagnóstico
+            try:
+                html = tar.evaluate('el => el.outerHTML')
+                print(f"      HTML crudo: {html[:300]}")
+            except:
+                pass
+    
     return juegos, fecha_ayer
 
 
