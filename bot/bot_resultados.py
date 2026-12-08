@@ -1,6 +1,6 @@
 # ==========================================
 # EXTRACTOR DE RESULTADOS LVBP (Playwright)
-# Corrige el problema del thead/tbody
+# Configurable: dias atras a retroceder
 # ==========================================
 import time
 import re
@@ -11,6 +11,9 @@ from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
 
 URL = "https://stats.lvbp.com/resultados.php"
+
+# 🆕 Cuantos dias retroceder desde hoy (1=ayer, 2=antier, etc.)
+DIAS_ATRAS = 2
 
 MAPA_EQUIPOS = {
     'Tiburones': 'tiburones', 'Tiburones de La Guaira': 'tiburones',
@@ -65,6 +68,21 @@ def ir_dia_anterior(page):
     return False
 
 
+def retroceder_n_dias(page, n):
+    """🆕 Retrocede N dias hacia atras con la flecha izquierda."""
+    print(f"   🔄 Retrocediendo {n} dia(s) hacia atras...")
+    exitosos = 0
+    for i in range(n):
+        if ir_dia_anterior(page):
+            exitosos += 1
+            fecha = leer_fecha_actual(page)
+            print(f"      Dia {exitosos}: ahora en '{fecha}'")
+        else:
+            print(f"      ⚠️ No se pudo retroceder mas alla del dia {i}")
+            break
+    return exitosos
+
+
 def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
     """Extrae los datos de una tarjeta de juego."""
     soup = BeautifulSoup(html_tarjeta, 'html.parser')
@@ -74,18 +92,16 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
         print(f"   ⚠️ Tarjeta {indice+1}: no tiene tabla, saltando")
         return None
 
-    # 🆕 Buscar las filas dentro del tbody (no del thead)
     tbody = tabla.find('tbody')
     if not tbody:
         print(f"   ⚠️ Tarjeta {indice+1}: no tiene tbody, saltando")
         return None
-    
+
     filas = tbody.find_all('tr')
     if len(filas) < 2:
         print(f"   ⚠️ Tarjeta {indice+1}: menos de 2 filas en tbody, saltando")
         return None
 
-    # Estado
     estado = 'Desconocido'
     es = soup.find('span', string=re.compile(
         r'Finalizado|Suspendido|Pospuesto|En vivo|Postponed|Suspended',
@@ -93,7 +109,6 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
     if es:
         estado = es.get_text(strip=True)
 
-    # Inning
     innings = 9
     ins = soup.find('span', string=re.compile(r'Inning\s+\d+', re.IGNORECASE))
     if ins:
@@ -113,7 +128,7 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
 
     v_nom, v_r, v_h, v_e = leer_equipo(filas[0])
     l_nom, l_r, l_h, l_e = leer_equipo(filas[1])
-    
+
     if not v_nom or not l_nom:
         print(f"   ⚠️ Tarjeta {indice+1}: no se pudieron leer los equipos")
         return None
@@ -129,7 +144,6 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
     v_clave = mapear_equipo(v_nom)
     l_clave = mapear_equipo(l_nom)
 
-    # Pitchers
     pg = pp = ps = ''
     for div in soup.find_all('div', class_='col-12'):
         t = div.get_text(strip=True)
@@ -141,9 +155,9 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
             ps = t.replace('S:', '').strip()
 
     finalizado = estado.lower() in ['finalizado', 'finished', 'final']
-    
+
     print(f"   ✅ Tarjeta {indice+1}: {v_nom} ({v_r}) vs {l_nom} ({l_r}) - {estado}")
-    
+
     return {
         'tipo': 'juego', 'fecha': '',
         'visitante': v_clave, 'local': l_clave,
@@ -154,38 +168,36 @@ def extraer_tarjeta_desde_html(html_tarjeta, indice=0):
     }
 
 
-def extraer_juegos_de_ayer(page):
-    if not ir_dia_anterior(page):
-        print("   ⚠️ No se pudo retroceder al dia anterior")
-        return [], ''
-    
-    fecha_ayer = leer_fecha_actual(page)
+def extraer_juegos_de_dia(page, dias_atras):
+    """🆕 Retrocede N dias y extrae los juegos del dia alcanzado."""
+    if dias_atras > 0:
+        exitosos = retroceder_n_dias(page, dias_atras)
+        if exitosos < dias_atras:
+            print(f"   ⚠️ Solo se pudo retroceder {exitosos} de {dias_atras} dias")
+
+    fecha_objetivo = leer_fecha_actual(page)
     n = contar_juegos(page)
-    print(f"   📅 Ayer: '{fecha_ayer}' con {n} contenedores detectados")
-    
+    print(f"   📅 Fecha objetivo: '{fecha_objetivo}' con {n} contenedores detectados")
+
     if n == 0:
-        return [], fecha_ayer
-    
+        return [], fecha_objetivo
+
     html_completo = page.content()
     soup = BeautifulSoup(html_completo, 'html.parser')
     tarjetas = soup.find_all('div', class_='p-2 border rounded bg-light')
     print(f"   🔍 Encontradas {len(tarjetas)} tarjetas en el HTML completo")
-    
+
     juegos = []
     for i, tarjeta in enumerate(tarjetas):
         try:
-            if i == 0:
-                print(f"   📄 HTML de la primera tarjeta (primeros 300 chars):")
-                print(f"      {str(tarjeta)[:300]}...")
-            
             j = extraer_tarjeta_desde_html(str(tarjeta), i)
             if j:
-                j['fecha'] = fecha_ayer
+                j['fecha'] = fecha_objetivo
                 juegos.append(j)
         except Exception as e:
             print(f"   ⚠️ Error extrayendo tarjeta {i+1}: {e}")
-    
-    return juegos, fecha_ayer
+
+    return juegos, fecha_objetivo
 
 
 def generar_tarjeta_sin_juegos(fecha):
@@ -248,6 +260,7 @@ def subir_a_github(contenido):
 
 def main():
     print("🚀 Iniciando extractor de resultados LVBP...")
+    print(f"🎯 Objetivo: retroceder {DIAS_ATRAS} dia(s) hacia atras")
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
             headless=True,
@@ -256,19 +269,19 @@ def main():
         print(f"📡 Abriendo {URL}...")
         page.goto(URL, wait_until='networkidle', timeout=45000)
         time.sleep(3)
-        juegos, fecha_ayer = extraer_juegos_de_ayer(page)
+        juegos, fecha_objetivo = extraer_juegos_de_dia(page, DIAS_ATRAS)
         browser.close()
 
     if juegos:
         todos = juegos
-        print(f"\n📊 {len(juegos)} juegos extraídos de ayer.")
+        print(f"\n📊 {len(juegos)} juegos extraídos de '{fecha_objetivo}'.")
     else:
-        todos = [generar_tarjeta_sin_juegos(fecha_ayer)]
-        print("\n😴 No hubo juegos ayer. Se genera tarjeta de descanso.")
+        todos = [generar_tarjeta_sin_juegos(fecha_objetivo)]
+        print(f"\n😴 No hubo juegos en '{fecha_objetivo}'. Se genera tarjeta de descanso.")
 
     contenido = generar_js_resultados(todos)
     print("\n📄 Contenido generado:")
-    print(contenido[:600])
+    print(contenido[:800])
     print("...")
     subir_a_github(contenido)
     print("\n✅ Extractor de resultados terminado.")
