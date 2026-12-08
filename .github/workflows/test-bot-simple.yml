@@ -1,0 +1,32 @@
+Hacer 113name: Test Bot Simple
+
+on:
+  workflow_dispatch: # Solo ejecución manual
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+        
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          
+      - name: Configurar Chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+          
+      - name: Instalar dependencias de Python
+        run: pip install requests beautifulsoup4 selenium
+        
+      - name: Ejecutar Bot Simple
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python bot_simple.py
