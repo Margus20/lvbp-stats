@@ -3,36 +3,79 @@ import { CANALES } from '../../datos/canales.js';
 import { getLogo, getColor, getColorTexto } from '../utils.js';
 
 // ============================================
-// 🆕 FUNCIÓN: Convierte "2 Dic 2026" → "MIÉRCOLES 02 DE DICIEMBRE DE 2026"
+// 🆕 FUNCIÓN ROBUSTA: Acepta "22 Dic 2026" Y "22 de diciembre 2026"
+// Nunca devuelve "INVALID DATE"
 // ============================================
 function formatearFechaLarga(fechaCorta) {
-    // Mapeo de meses abreviados a números (0-11)
-    const mesesMap = {
-        'Ene': 0, 'Feb': 1, 'Mar': 2, 'Abr': 3, 'May': 4, 'Jun': 5,
-        'Jul': 6, 'Ago': 7, 'Sep': 8, 'Oct': 9, 'Nov': 10, 'Dic': 11
+    if (!fechaCorta || typeof fechaCorta !== 'string') {
+        return 'FECHA NO DISPONIBLE';
+    }
+
+    const mesesAbrev = {
+        'ene': 0, 'feb': 1, 'mar': 2, 'abr': 3, 'may': 4, 'jun': 5,
+        'jul': 6, 'ago': 7, 'sep': 8, 'oct': 9, 'nov': 10, 'dic': 11
     };
-    
-    // Parsear: "2 Dic 2026" → ["2", "Dic", "2026"]
-    const partes = fechaCorta.split(' ');
-    const dia = parseInt(partes[0]);
-    const mes = mesesMap[partes[1]];
-    const anio = parseInt(partes[2]);
-    
-    // Crear objeto Date (mes es 0-indexado)
+
+    const mesesCompletos = {
+        'enero': 0, 'febrero': 1, 'marzo': 2, 'abril': 3, 'mayo': 4,
+        'junio': 5, 'julio': 6, 'agosto': 7, 'septiembre': 8,
+        'octubre': 9, 'noviembre': 10, 'diciembre': 11
+    };
+
+    let dia, mes, anio;
+
+    if (fechaCorta.includes(' de ')) {
+        const partes = fechaCorta.split(/\s+de\s+|\s+/).filter(p => p && p !== 'de');
+        dia = parseInt(partes[0]);
+        const nombreMes = partes[1] ? partes[1].toLowerCase() : '';
+        anio = parseInt(partes[partes.length - 1]);
+        mes = mesesCompletos[nombreMes];
+    } else {
+        const partes = fechaCorta.split(' ');
+        dia = parseInt(partes[0]);
+        const abrevMes = partes[1] ? partes[1].toLowerCase() : '';
+        anio = parseInt(partes[2]);
+        mes = mesesAbrev[abrevMes];
+    }
+
+    if (isNaN(dia) || mes === undefined || isNaN(anio)) {
+        return fechaCorta.toUpperCase();
+    }
+
     const fecha = new Date(anio, mes, dia);
-    
-    // Formatear en español: "miércoles, 02 de diciembre de 2026"
-    const opciones = {
-        weekday: 'long',
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric'
-    };
-    
-    const fechaLarga = fecha.toLocaleDateString('es-ES', opciones);
-    
-    // Convertir a mayúsculas
-    return fechaLarga.toUpperCase();
+    if (isNaN(fecha.getTime())) {
+        return fechaCorta.toUpperCase();
+    }
+
+    const opciones = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
+    return fecha.toLocaleDateString('es-ES', opciones).toUpperCase();
+}
+
+// 🆕 Formatea un objeto Date real (para la fecha de hoy en días de descanso)
+function formatearFechaDesdeDate(date) {
+    const opciones = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
+    return date.toLocaleDateString('es-ES', opciones).toUpperCase();
+}
+
+// 🆕 Genera la tarjeta de descanso cuando no hay juegos ese día
+function crearTarjetaDescanso(fechaTexto) {
+    const card = document.createElement("div");
+    card.className = "juego-card descanso-card";
+    card.innerHTML = `
+        <div class="mitades-cal" style="opacity: 0.7;">
+            <div class="mitad-cal" style="background-color: #808080; display: flex; align-items: center; justify-content: center;">
+                <img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-calendario" style="width: 60px; height: 60px;">
+            </div>
+            <div class="mitad-cal" style="background-color: #808080; display: flex; align-items: center; justify-content: center;">
+                <img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-calendario" style="width: 60px; height: 60px;">
+            </div>
+            <div class="vs-central-cal" style="background: #666; color: #fff; font-size: 0.75rem; padding: 6px 10px; line-height: 1.1;">SIN<br>JUEGOS</div>
+        </div>
+        <div class="info-juego-cal" style="background: #2a2a2a;">
+            <div style="color: #ffd700; font-weight: 700; font-size: 1rem; text-align: center; padding: 10px;">No hay juegos programados para esta fecha</div>
+            <div style="color: #aaa; font-size: 0.8rem; text-align: center; padding-bottom: 8px;">Jornada de descanso</div>
+        </div>`;
+    return card;
 }
 
 export function renderCalendario() {
@@ -42,26 +85,33 @@ export function renderCalendario() {
     if (!container) return;
     container.innerHTML = '';
 
+    // 🆕 CASO DE DÍA SIN JUEGOS: el array llega vacío
+    if (CALENDARIO.length === 0) {
+        const hoy = new Date();
+        const fechaHoy = formatearFechaDesdeDate(hoy);
+        if (titulo) {
+            titulo.innerHTML = `<img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-seccion"> <span class="titulo-jornada-texto">JORNADA - ${fechaHoy}</span>`;
+        }
+        container.appendChild(crearTarjetaDescanso(fechaHoy));
+        return;
+    }
+
+    // 🆕 CASO NORMAL: hay juegos
     if (titulo && CALENDARIO.length > 0) {
         const fechasUnicas = [...new Set(CALENDARIO.map(j => j.fecha))];
-        
-        // 🆕 Si hay una sola fecha, la convertimos al formato largo
-        // Si hay múltiples fechas, mostramos "PRÓXIMOS JUEGOS"
         let textoFecha;
         if (fechasUnicas.length === 1) {
             textoFecha = formatearFechaLarga(fechasUnicas[0]);
         } else {
             textoFecha = "PRÓXIMOS JUEGOS";
         }
-        
         titulo.innerHTML = `<img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-seccion"> <span class="titulo-jornada-texto">JORNADA - ${textoFecha}</span>`;
     }
 
     CALENDARIO.forEach(j => {
         const card = document.createElement("div");
         card.className = "juego-card" + (j.enVivo ? " en-vivo" : "") + (j.finalizado ? " finalizado" : "");
-        
-        // Etiqueta de Doble Jornada (se activa si pones "dobleJornada": true en los datos)
+
         const badgeDoble = j.dobleJornada ? `<div style="background: #d32f2f; color: #fff; font-size: 0.7rem; font-weight: bold; padding: 3px 8px; border-radius: 4px; margin-bottom: 5px; display: inline-block; text-align: center; width: 100%;">DOBLE JORNADA - JUEGO ${j.numeroJuego || '1'}</div>` : '';
 
         let infoInferior = '';
@@ -76,7 +126,7 @@ export function renderCalendario() {
             }).join(' <span class="separador-canal">+</span> ');
             infoInferior = `<div class="info-juego-cal"><div class="hora-cal">🕐 ${j.hora}</div><div class="estadio-cal">${j.lugar || 'Estadio por confirmar'}</div><div class="transmision-cal">${canalesHTML}</div></div>`;
         }
-        
+
         card.innerHTML = `
             <div class="mitades-cal">
                 ${badgeDoble}
