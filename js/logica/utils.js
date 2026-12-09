@@ -4,10 +4,33 @@
 
 import { EQUIPOS } from '../datos/equipos.js';
 
+// 🆕 Quita tildes y pasa a minúsculas para comparar sin acentos
+function sinAcentos(texto) {
+    if (!texto) return '';
+    return texto
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+}
+
 export function getEquipo(nombre) {
     const lower = nombre.toLowerCase().trim();
-    if (lower.includes('navegantes') || lower.includes('magallanes')) return EQUIPOS.find(e => e.abrev === 'MAG');
-    return EQUIPOS.find(e => e.nombre.toLowerCase() === lower || e.nombreCorto.toLowerCase() === lower || lower.includes(e.nombreCorto.toLowerCase()));
+    if (lower.includes('navegantes') || lower.includes('magallanes')) {
+        return EQUIPOS.find(e => e.abrev === 'MAG');
+    }
+
+    // 🆕 Normalizamos el nombre que buscamos para ignorar tildes
+    const buscado = sinAcentos(nombre);
+
+    return EQUIPOS.find(e => {
+        const nombreEq = sinAcentos(e.nombre);
+        const cortoEq = sinAcentos(e.nombreCorto);
+        return nombreEq === buscado
+            || cortoEq === buscado
+            || buscado.includes(cortoEq)
+            || cortoEq.includes(buscado);
+    });
 }
 
 export function getLogo(nombre) { 
