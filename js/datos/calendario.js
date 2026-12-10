@@ -1,20 +1,30 @@
 export const CALENDARIO = [
     {
-        "fecha": "9 Dic 2026",
+        "fecha": "10 Dic 2026",
         "hora": "7:00 PM",
         "visitante": "Leones",
-        "local": "Caribes",
-        "lugar": "Estadio Alfonso Carrasquel",
-        "transmision": "IVC",
+        "local": "Bravos",
+        "lugar": "Estadio Nueva Esparta",
+        "transmision": "Baseball / Venezolana TV",
         "enVivo": false,
         "finalizado": false
     },
     {
-        "fecha": "9 Dic 2026",
+        "fecha": "10 Dic 2026",
         "hora": "7:00 PM",
-        "visitante": "Cardenales",
-        "local": "Tigres",
-        "lugar": "Estadio José Pérez Colmenares",
+        "visitante": "Tiburones",
+        "local": "Caribes",
+        "lugar": "Estadio Alfonso Carrasquel",
+        "transmision": "Meridiano TV",
+        "enVivo": false,
+        "finalizado": false
+    },
+    {
+        "fecha": "10 Dic 2026",
+        "hora": "7:00 PM",
+        "visitante": "Tigres",
+        "local": "Cardenales",
+        "lugar": "Estadio Antonio Herrera Gutiérrez",
         "transmision": "BYM Sport",
         "enVivo": false,
         "finalizado": false
