@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 URL = "https://stats.lvbp.com/resultados.php"
 
 # 🆕 Cuantos dias retroceder desde hoy (1=ayer, 2=antier, etc.)
-DIAS_ATRAS = 1
+DIAS_ATRAS = 0
 
 MAPA_EQUIPOS = {
     'Tiburones': 'tiburones', 'Tiburones de La Guaira': 'tiburones',
