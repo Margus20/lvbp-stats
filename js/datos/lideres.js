@@ -1,23 +1,23 @@
 // ============================================
 // LÍDERES ESTADÍSTICOS - ACTUALIZACIÓN AUTOMÁTICA
-// Actualizado: 2026-12-11 01:23:43
+// Actualizado: 2026-12-11 09:15:22
 // ============================================
 
 export const LIDERES = {
     jonrones: [
-        {"posicion": 1, "nombre": "A. Reyes (MAG)", "equipo": "navegantes", "valor": "12"},
-        {"posicion": 2, "nombre": "C. Pérez (MAR)", "equipo": "bravos", "valor": "12"},
+        {"posicion": 1, "nombre": "C. Pérez (MAR)", "equipo": "bravos", "valor": "13"},
+        {"posicion": 2, "nombre": "A. Reyes (MAG)", "equipo": "navegantes", "valor": "12"},
         {"posicion": 3, "nombre": "M. Gómez (MAR)", "equipo": "bravos", "valor": "11"}
     ],
     hits: [
-        {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "68"},
+        {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "71"},
         {"posicion": 2, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "61"},
-        {"posicion": 3, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "57"}
+        {"posicion": 3, "nombre": "J. Barrosa (LAG)", "equipo": "tiburones", "valor": "57"}
     ],
     dobles: [
         {"posicion": 1, "nombre": "L. Cedeño (CAR)", "equipo": "leones", "valor": "17"},
         {"posicion": 2, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "16"},
-        {"posicion": 3, "nombre": "T. Estrada (MAG)", "equipo": "navegantes", "valor": "13"}
+        {"posicion": 3, "nombre": "A. Amarista (MAR)", "equipo": "bravos", "valor": "13"}
     ],
     triples: [
         {"posicion": 1, "nombre": "Y. Daza (CAR)", "equipo": "leones", "valor": "4"},
@@ -36,27 +36,27 @@ export const LIDERES = {
     ],
     basesPorBolas: [
         {"posicion": 1, "nombre": "G. Hernández (ARA)", "equipo": "tigres", "valor": "31"},
-        {"posicion": 2, "nombre": "A. Corredor (CAR)", "equipo": "leones", "valor": "26"},
-        {"posicion": 3, "nombre": "D. Rodríguez (ARA)", "equipo": "tigres", "valor": "26"}
+        {"posicion": 2, "nombre": "A. Corredor (CAR)", "equipo": "leones", "valor": "27"},
+        {"posicion": 3, "nombre": "E. Olivares (MAR)", "equipo": "bravos", "valor": "27"}
     ],
     ponchesBateo: [
-        {"posicion": 1, "nombre": "L. Sosa (CAR)", "equipo": "leones", "valor": "50"},
-        {"posicion": 2, "nombre": "G. Hernández (ARA)", "equipo": "tigres", "valor": "43"},
-        {"posicion": 3, "nombre": "M. Gómez (MAR)", "equipo": "bravos", "valor": "42"}
+        {"posicion": 1, "nombre": "L. Sosa (CAR)", "equipo": "leones", "valor": "51"},
+        {"posicion": 2, "nombre": "M. Gómez (MAR)", "equipo": "bravos", "valor": "44"},
+        {"posicion": 3, "nombre": "G. Hernández (ARA)", "equipo": "tigres", "valor": "43"}
     ],
     average: [
         {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".404"},
         {"posicion": 2, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": ".382"},
-        {"posicion": 3, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": ".364"}
+        {"posicion": 3, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": ".368"}
     ],
     slugging: [
         {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".699"},
-        {"posicion": 2, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": ".646"},
-        {"posicion": 3, "nombre": "R. Odor (MAG)", "equipo": "navegantes", "valor": ".618"}
+        {"posicion": 2, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": ".634"},
+        {"posicion": 3, "nombre": "C. Pérez (MAR)", "equipo": "bravos", "valor": ".620"}
     ],
     ops: [
         {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "1.205"},
-        {"posicion": 2, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "1.112"},
+        {"posicion": 2, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "1.098"},
         {"posicion": 3, "nombre": "R. Odor (MAG)", "equipo": "navegantes", "valor": "1.043"}
     ],
     efectividad: [
