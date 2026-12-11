@@ -5,30 +5,44 @@
 export const RESULTADOS = [
     {
         "tipo": "juego",
-        "fecha": "9 de diciembre 2026",
+        "fecha": "10 de diciembre 2026",
         "visitante": "leones",
-        "local": "caribes",
-        "scoreVisitante": "1",
-        "scoreLocal": "10",
+        "local": "bravos",
+        "scoreVisitante": "8",
+        "scoreLocal": "2",
         "innings": "9",
-        "pitcherGanador": "Moises Diaz",
-        "pitcherPerdedor": "Wilkel Hernandez",
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
         "pitcherSalvador": "",
-        "finalizado": true,
-        "estado": "finalizado"
+        "finalizado": false,
+        "estado": "desconocido"
     },
     {
         "tipo": "juego",
-        "fecha": "9 de diciembre 2026",
-        "visitante": "cardenales",
-        "local": "tigres",
-        "scoreVisitante": "1",
-        "scoreLocal": "10",
-        "innings": "9",
-        "pitcherGanador": "Carlos Guzman",
-        "pitcherPerdedor": "Listher Sosa",
+        "fecha": "10 de diciembre 2026",
+        "visitante": "tiburones",
+        "local": "caribes",
+        "scoreVisitante": "15",
+        "scoreLocal": "2",
+        "innings": "8",
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
         "pitcherSalvador": "",
-        "finalizado": true,
-        "estado": "finalizado"
+        "finalizado": false,
+        "estado": "desconocido"
+    },
+    {
+        "tipo": "juego",
+        "fecha": "10 de diciembre 2026",
+        "visitante": "tigres",
+        "local": "cardenales",
+        "scoreVisitante": "3",
+        "scoreLocal": "8",
+        "innings": "8",
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
+        "pitcherSalvador": "",
+        "finalizado": false,
+        "estado": "desconocido"
     }
 ];
