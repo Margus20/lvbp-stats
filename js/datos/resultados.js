@@ -9,27 +9,27 @@ export const RESULTADOS = [
         "visitante": "leones",
         "local": "bravos",
         "scoreVisitante": "8",
-        "scoreLocal": "2",
+        "scoreLocal": "4",
         "innings": "9",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "pitcherGanador": "Wilmer Font",
+        "pitcherPerdedor": "Luis Cohen",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     },
     {
         "tipo": "juego",
         "fecha": "10 de diciembre 2026",
         "visitante": "tiburones",
         "local": "caribes",
-        "scoreVisitante": "15",
+        "scoreVisitante": "16",
         "scoreLocal": "2",
-        "innings": "8",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "innings": "9",
+        "pitcherGanador": "Emerson Martinez",
+        "pitcherPerdedor": "Jose Alvarez",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     },
     {
         "tipo": "juego",
@@ -38,11 +38,11 @@ export const RESULTADOS = [
         "local": "cardenales",
         "scoreVisitante": "3",
         "scoreLocal": "8",
-        "innings": "8",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "innings": "9",
+        "pitcherGanador": "Kelvin Cáceres",
+        "pitcherPerdedor": "Jojanse Torres",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     }
 ];
