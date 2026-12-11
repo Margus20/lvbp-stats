@@ -6,10 +6,12 @@
 import { 
     renderNoticias, 
     renderResultados, 
-    renderCalendario, 
     renderLideres, 
     renderPublicidad
 } from './render/index.js';
+
+// 🆕 Importamos el render específico de la Serie del Caribe
+import { renderCalendarioSerieCaribe } from './render/calendario-serie-caribe.js';
 
 import { compartirEnRed, compartirSeccion, renderizarBotonesCompartir } from './compartir.js';
 import { NOTICIAS } from '../datos/noticias.js';
@@ -68,8 +70,8 @@ function inicializarSerieCaribe() {
     // 2. Renderizar todas las secciones
     try {
         renderNoticias();
-        renderResultados();
-        renderCalendario();
+        // 🆕 Usamos el render específico de la Serie del Caribe
+        renderCalendarioSerieCaribe();
         renderLideres();
         renderPublicidad();
     } catch (error) {
