@@ -1,40 +1,40 @@
 export const CALENDARIO = [
     {
-        "fecha": "11 Dic 2026",
-        "hora": "7:00 PM",
+        "fecha": "12 Dic 2026",
+        "hora": "4:00 PM",
         "visitante": "Águilas",
         "local": "Tigres",
         "lugar": "Estadio José Pérez Colmenares",
-        "transmision": "Baseball / Meridiano TV",
+        "transmision": "BYM Sport",
         "enVivo": false,
         "finalizado": false
     },
     {
-        "fecha": "11 Dic 2026",
-        "hora": "7:00 PM",
-        "visitante": "Navegantes",
-        "local": "Cardenales",
-        "lugar": "Estadio Antonio Herrera Gutiérrez",
-        "transmision": "Venevisión",
-        "enVivo": false,
-        "finalizado": false
-    },
-    {
-        "fecha": "11 Dic 2026",
-        "hora": "7:00 PM",
+        "fecha": "12 Dic 2026",
+        "hora": "6:00 PM",
         "visitante": "Tiburones",
-        "local": "Caribes",
-        "lugar": "Estadio Alfonso Carrasquel",
-        "transmision": "BYM Sport / Venezolana TV",
+        "local": "Leones",
+        "lugar": "Estadio Monumental Simón Bolívar",
+        "transmision": "Televen",
         "enVivo": false,
         "finalizado": false
     },
     {
-        "fecha": "11 Dic 2026",
-        "hora": "7:00 PM",
-        "visitante": "Leones",
+        "fecha": "12 Dic 2026",
+        "hora": "6:00 PM",
+        "visitante": "Caribes",
         "local": "Bravos",
         "lugar": "Estadio Nueva Esparta",
+        "transmision": "Baseball",
+        "enVivo": false,
+        "finalizado": false
+    },
+    {
+        "fecha": "12 Dic 2026",
+        "hora": "8:00 PM",
+        "visitante": "Cardenales",
+        "local": "Navegantes",
+        "lugar": "Estadio José Bernardo Pérez",
         "transmision": "IVC",
         "enVivo": false,
         "finalizado": false
