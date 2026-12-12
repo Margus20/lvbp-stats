@@ -11,39 +11,39 @@ export const RESULTADOS = [
         "scoreVisitante": "9",
         "scoreLocal": "1",
         "innings": "9",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "pitcherGanador": "Ian Kahaloa",
+        "pitcherPerdedor": "Jean Pinto",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     },
     {
         "tipo": "juego",
         "fecha": "11 de diciembre 2026",
         "visitante": "navegantes",
         "local": "cardenales",
-        "scoreVisitante": "8",
-        "scoreLocal": "5",
-        "innings": "7",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "scoreVisitante": "9",
+        "scoreLocal": "6",
+        "innings": "9",
+        "pitcherGanador": "Jesus Tinoco",
+        "pitcherPerdedor": "Liarvis Breto",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     },
     {
         "tipo": "juego",
         "fecha": "11 de diciembre 2026",
         "visitante": "tiburones",
         "local": "caribes",
-        "scoreVisitante": "4",
-        "scoreLocal": "7",
-        "innings": "7",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "scoreVisitante": "7",
+        "scoreLocal": "8",
+        "innings": "10",
+        "pitcherGanador": "Andrés Machado",
+        "pitcherPerdedor": "Jorge Alcala",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     },
     {
         "tipo": "juego",
@@ -52,11 +52,11 @@ export const RESULTADOS = [
         "local": "bravos",
         "scoreVisitante": "4",
         "scoreLocal": "1",
-        "innings": "7",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
-        "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "innings": "9",
+        "pitcherGanador": "Wikelman González",
+        "pitcherPerdedor": "Darien Núñez",
+        "pitcherSalvador": "Steven Pérez",
+        "finalizado": true,
+        "estado": "finalizado"
     }
 ];
