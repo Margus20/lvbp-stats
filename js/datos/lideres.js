@@ -1,6 +1,6 @@
 // ============================================
 // LÍDERES ESTADÍSTICOS - ACTUALIZACIÓN AUTOMÁTICA
-// Actualizado: 2026-12-12 11:35:52
+// Actualizado: 2026-12-12 23:57:17
 // ============================================
 
 export const LIDERES = {
@@ -11,7 +11,7 @@ export const LIDERES = {
     ],
     hits: [
         {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "73"},
-        {"posicion": 2, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "61"},
+        {"posicion": 2, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "63"},
         {"posicion": 3, "nombre": "J. Barrosa (LAG)", "equipo": "tiburones", "valor": "59"}
     ],
     dobles: [
@@ -32,12 +32,12 @@ export const LIDERES = {
     basesRobadas: [
         {"posicion": 1, "nombre": "H. Rodriguez (ANZ)", "equipo": "caribes", "valor": "13"},
         {"posicion": 2, "nombre": "Y. Hernández (LAR)", "equipo": "cardenales", "valor": "13"},
-        {"posicion": 3, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "12"}
+        {"posicion": 3, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "13"}
     ],
     basesPorBolas: [
-        {"posicion": 1, "nombre": "G. Hernández (ARA)", "equipo": "tigres", "valor": "31"},
+        {"posicion": 1, "nombre": "G. Hernández (ARA)", "equipo": "tigres", "valor": "33"},
         {"posicion": 2, "nombre": "C. Mendoza (ANZ)", "equipo": "caribes", "valor": "30"},
-        {"posicion": 3, "nombre": "A. Corredor (CAR)", "equipo": "leones", "valor": "27"}
+        {"posicion": 3, "nombre": "D. Rodríguez (ARA)", "equipo": "tigres", "valor": "28"}
     ],
     ponchesBateo: [
         {"posicion": 1, "nombre": "L. Sosa (CAR)", "equipo": "leones", "valor": "52"},
@@ -46,7 +46,7 @@ export const LIDERES = {
     ],
     average: [
         {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".404"},
-        {"posicion": 2, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": ".385"},
+        {"posicion": 2, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": ".377"},
         {"posicion": 3, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": ".369"}
     ],
     slugging: [
