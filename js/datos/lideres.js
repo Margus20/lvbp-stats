@@ -1,16 +1,16 @@
 // ============================================
 // LÍDERES ESTADÍSTICOS - ACTUALIZACIÓN AUTOMÁTICA
-// Actualizado: 2026-12-13 10:53:46
+// Actualizado: 2026-12-13 23:41:30
 // ============================================
 
 export const LIDERES = {
     jonrones: [
         {"posicion": 1, "nombre": "C. Pérez (MAR)", "equipo": "bravos", "valor": "13"},
-        {"posicion": 2, "nombre": "A. Reyes (MAG)", "equipo": "navegantes", "valor": "12"},
-        {"posicion": 3, "nombre": "M. Gómez (MAR)", "equipo": "bravos", "valor": "12"}
+        {"posicion": 2, "nombre": "L. Sosa (CAR)", "equipo": "leones", "valor": "13"},
+        {"posicion": 3, "nombre": "A. Reyes (MAG)", "equipo": "navegantes", "valor": "12"}
     ],
     hits: [
-        {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "75"},
+        {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "77"},
         {"posicion": 2, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "63"},
         {"posicion": 3, "nombre": "A. Amarista (MAR)", "equipo": "bravos", "valor": "61"}
     ],
@@ -26,8 +26,8 @@ export const LIDERES = {
     ],
     impulsadas: [
         {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "48"},
-        {"posicion": 2, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "43"},
-        {"posicion": 3, "nombre": "D. Rodríguez (ARA)", "equipo": "tigres", "valor": "41"}
+        {"posicion": 2, "nombre": "L. Sosa (CAR)", "equipo": "leones", "valor": "43"},
+        {"posicion": 3, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "43"}
     ],
     basesRobadas: [
         {"posicion": 1, "nombre": "H. Rodriguez (ANZ)", "equipo": "caribes", "valor": "13"},
@@ -47,7 +47,7 @@ export const LIDERES = {
     average: [
         {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".404"},
         {"posicion": 2, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": ".377"},
-        {"posicion": 3, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": ".369"}
+        {"posicion": 3, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": ".372"}
     ],
     slugging: [
         {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".699"},
