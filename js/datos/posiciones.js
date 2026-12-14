@@ -14,23 +14,23 @@ export const POSICIONES = [
     },
     {
         "numero": 2,
-        "nombre": "Tigres",
-        "jj": "46",
+        "nombre": "Cardenales",
+        "jj": "47",
         "jg": "26",
-        "jp": "20",
-        "pct": ".565",
-        "dif": "3.5",
-        "racha": "P3"
+        "jp": "21",
+        "pct": ".553",
+        "dif": "4.0",
+        "racha": "G2"
     },
     {
         "numero": 3,
-        "nombre": "Cardenales",
-        "jj": "46",
-        "jg": "25",
+        "nombre": "Tigres",
+        "jj": "47",
+        "jg": "26",
         "jp": "21",
-        "pct": ".543",
-        "dif": "4.5",
-        "racha": "G1"
+        "pct": ".553",
+        "dif": "4.0",
+        "racha": "P4"
     },
     {
         "numero": 4,
@@ -45,41 +45,41 @@ export const POSICIONES = [
     {
         "numero": 5,
         "nombre": "Magallanes",
-        "jj": "45",
-        "jg": "22",
+        "jj": "46",
+        "jg": "23",
         "jp": "23",
-        "pct": ".489",
-        "dif": "7.0",
-        "racha": "P1"
+        "pct": ".500",
+        "dif": "6.5",
+        "racha": "G1"
     },
     {
         "numero": 6,
         "nombre": "Caribes",
-        "jj": "45",
-        "jg": "21",
+        "jj": "46",
+        "jg": "22",
         "jp": "24",
-        "pct": ".467",
-        "dif": "8.0",
-        "racha": "P1"
+        "pct": ".478",
+        "dif": "7.5",
+        "racha": "G1"
     },
     {
         "numero": 7,
         "nombre": "Águilas",
-        "jj": "46",
+        "jj": "47",
         "jg": "20",
-        "jp": "26",
-        "pct": ".435",
-        "dif": "9.5",
-        "racha": "G4"
+        "jp": "27",
+        "pct": ".426",
+        "dif": "10.0",
+        "racha": "P1"
     },
     {
         "numero": 8,
         "nombre": "Bravos",
-        "jj": "47",
+        "jj": "48",
         "jg": "17",
-        "jp": "30",
-        "pct": ".362",
-        "dif": "13.0",
-        "racha": "G1"
+        "jp": "31",
+        "pct": ".354",
+        "dif": "13.5",
+        "racha": "P1"
     }
 ];
