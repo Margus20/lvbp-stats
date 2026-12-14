@@ -23,13 +23,13 @@ export const RESULTADOS = [
         "visitante": "tigres",
         "local": "navegantes",
         "scoreVisitante": "5",
-        "scoreLocal": "3",
+        "scoreLocal": "7",
         "innings": "9",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "pitcherGanador": "Felipe Vázquez",
+        "pitcherPerdedor": "Luis Pacheco",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     },
     {
         "tipo": "juego",
@@ -39,24 +39,24 @@ export const RESULTADOS = [
         "scoreVisitante": "12",
         "scoreLocal": "4",
         "innings": "9",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "pitcherGanador": "Harol González",
+        "pitcherPerdedor": "Junior Guerra",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     },
     {
         "tipo": "juego",
         "fecha": "13 de diciembre 2026",
         "visitante": "aguilas",
         "local": "cardenales",
-        "scoreVisitante": "2",
-        "scoreLocal": "3",
-        "innings": "4",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
-        "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "scoreVisitante": "5",
+        "scoreLocal": "6",
+        "innings": "9",
+        "pitcherGanador": "Kelvin Cáceres",
+        "pitcherPerdedor": "Anthony Escobar",
+        "pitcherSalvador": "Scott Engler",
+        "finalizado": true,
+        "estado": "finalizado"
     }
 ];
