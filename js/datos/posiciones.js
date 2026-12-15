@@ -35,22 +35,22 @@ export const POSICIONES = [
     {
         "numero": 4,
         "nombre": "Tiburones",
-        "jj": "48",
-        "jg": "24",
+        "jj": "49",
+        "jg": "25",
         "jp": "24",
-        "pct": ".500",
-        "dif": "6.5",
-        "racha": "P3"
+        "pct": ".510",
+        "dif": "6.0",
+        "racha": "G1"
     },
     {
         "numero": 5,
         "nombre": "Magallanes",
-        "jj": "46",
+        "jj": "47",
         "jg": "23",
-        "jp": "23",
-        "pct": ".500",
-        "dif": "6.5",
-        "racha": "G1"
+        "jp": "24",
+        "pct": ".489",
+        "dif": "7.0",
+        "racha": "P1"
     },
     {
         "numero": 6,
