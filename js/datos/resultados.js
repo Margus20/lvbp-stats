@@ -5,44 +5,30 @@
 export const RESULTADOS = [
     {
         "tipo": "juego",
-        "fecha": "15 de diciembre 2026",
-        "visitante": "navegantes",
-        "local": "leones",
-        "scoreVisitante": "6",
-        "scoreLocal": "2",
-        "innings": "9",
-        "pitcherGanador": "Drew Parrish",
-        "pitcherPerdedor": "Wilmer Font",
-        "pitcherSalvador": "Wilmer Flores",
-        "finalizado": true,
-        "estado": "finalizado"
-    },
-    {
-        "tipo": "juego",
-        "fecha": "15 de diciembre 2026",
+        "fecha": "16 de diciembre 2026",
         "visitante": "tigres",
         "local": "aguilas",
-        "scoreVisitante": "3",
-        "scoreLocal": "4",
+        "scoreVisitante": "0",
+        "scoreLocal": "0",
         "innings": "9",
-        "pitcherGanador": "Silvino Bracho",
-        "pitcherPerdedor": "Beau Philip",
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
         "pitcherSalvador": "",
-        "finalizado": true,
-        "estado": "finalizado"
+        "finalizado": false,
+        "estado": "desconocido"
     },
     {
         "tipo": "juego",
-        "fecha": "15 de diciembre 2026",
+        "fecha": "16 de diciembre 2026",
         "visitante": "cardenales",
         "local": "caribes",
-        "scoreVisitante": "8",
-        "scoreLocal": "6",
+        "scoreVisitante": "0",
+        "scoreLocal": "0",
         "innings": "9",
-        "pitcherGanador": "Jarret Whorff",
-        "pitcherPerdedor": "Andrés Machado",
-        "pitcherSalvador": "Scott Engler",
-        "finalizado": true,
-        "estado": "finalizado"
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
+        "pitcherSalvador": "",
+        "finalizado": false,
+        "estado": "desconocido"
     }
 ];
