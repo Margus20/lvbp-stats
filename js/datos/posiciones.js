@@ -15,22 +15,22 @@ export const POSICIONES = [
     {
         "numero": 2,
         "nombre": "Cardenales",
-        "jj": "48",
-        "jg": "27",
+        "jj": "49",
+        "jg": "28",
         "jp": "21",
-        "pct": ".563",
-        "dif": "3.0",
-        "racha": "G3"
+        "pct": ".571",
+        "dif": "2.5",
+        "racha": "G4"
     },
     {
         "numero": 3,
         "nombre": "Tigres",
-        "jj": "48",
+        "jj": "49",
         "jg": "26",
-        "jp": "22",
-        "pct": ".542",
-        "dif": "4.0",
-        "racha": "P5"
+        "jp": "23",
+        "pct": ".531",
+        "dif": "4.5",
+        "racha": "P6"
     },
     {
         "numero": 4,
@@ -55,22 +55,22 @@ export const POSICIONES = [
     {
         "numero": 6,
         "nombre": "Caribes",
-        "jj": "47",
+        "jj": "48",
         "jg": "22",
-        "jp": "25",
-        "pct": ".468",
-        "dif": "7.5",
-        "racha": "P1"
+        "jp": "26",
+        "pct": ".458",
+        "dif": "8.0",
+        "racha": "P2"
     },
     {
         "numero": 7,
         "nombre": "Águilas",
-        "jj": "48",
-        "jg": "21",
+        "jj": "49",
+        "jg": "22",
         "jp": "27",
-        "pct": ".438",
-        "dif": "9.0",
-        "racha": "G1"
+        "pct": ".449",
+        "dif": "8.5",
+        "racha": "G2"
     },
     {
         "numero": 8,
