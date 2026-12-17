@@ -8,27 +8,27 @@ export const RESULTADOS = [
         "fecha": "16 de diciembre 2026",
         "visitante": "tigres",
         "local": "aguilas",
-        "scoreVisitante": "0",
-        "scoreLocal": "0",
+        "scoreVisitante": "2",
+        "scoreLocal": "5",
         "innings": "9",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
-        "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "pitcherGanador": "Anthony Escobar",
+        "pitcherPerdedor": "Bo Takahashi",
+        "pitcherSalvador": "Silvino Bracho",
+        "finalizado": true,
+        "estado": "finalizado"
     },
     {
         "tipo": "juego",
         "fecha": "16 de diciembre 2026",
         "visitante": "cardenales",
         "local": "caribes",
-        "scoreVisitante": "0",
-        "scoreLocal": "0",
+        "scoreVisitante": "14",
+        "scoreLocal": "7",
         "innings": "9",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "pitcherGanador": "Liarvis Breto",
+        "pitcherPerdedor": "Saul Teran",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     }
 ];
