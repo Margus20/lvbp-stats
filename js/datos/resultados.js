@@ -5,16 +5,58 @@
 export const RESULTADOS = [
     {
         "tipo": "juego",
-        "fecha": "17 de diciembre 2026",
+        "fecha": "18 de diciembre 2026",
         "visitante": "leones",
-        "local": "navegantes",
-        "scoreVisitante": "6",
-        "scoreLocal": "13",
+        "local": "tigres",
+        "scoreVisitante": "0",
+        "scoreLocal": "0",
         "innings": "9",
-        "pitcherGanador": "Saul Garcia",
-        "pitcherPerdedor": "Kevin Valdez",
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
         "pitcherSalvador": "",
-        "finalizado": true,
-        "estado": "finalizado"
+        "finalizado": false,
+        "estado": "desconocido"
+    },
+    {
+        "tipo": "juego",
+        "fecha": "18 de diciembre 2026",
+        "visitante": "bravos",
+        "local": "cardenales",
+        "scoreVisitante": "0",
+        "scoreLocal": "0",
+        "innings": "9",
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
+        "pitcherSalvador": "",
+        "finalizado": false,
+        "estado": "desconocido"
+    },
+    {
+        "tipo": "juego",
+        "fecha": "18 de diciembre 2026",
+        "visitante": "navegantes",
+        "local": "aguilas",
+        "scoreVisitante": "0",
+        "scoreLocal": "0",
+        "innings": "9",
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
+        "pitcherSalvador": "",
+        "finalizado": false,
+        "estado": "desconocido"
+    },
+    {
+        "tipo": "juego",
+        "fecha": "18 de diciembre 2026",
+        "visitante": "caribes",
+        "local": "tiburones",
+        "scoreVisitante": "0",
+        "scoreLocal": "0",
+        "innings": "9",
+        "pitcherGanador": "",
+        "pitcherPerdedor": "",
+        "pitcherSalvador": "",
+        "finalizado": false,
+        "estado": "desconocido"
     }
 ];
