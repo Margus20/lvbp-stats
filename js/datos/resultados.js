@@ -8,13 +8,13 @@ export const RESULTADOS = [
         "fecha": "17 de diciembre 2026",
         "visitante": "leones",
         "local": "navegantes",
-        "scoreVisitante": "0",
-        "scoreLocal": "0",
+        "scoreVisitante": "6",
+        "scoreLocal": "13",
         "innings": "9",
-        "pitcherGanador": "",
-        "pitcherPerdedor": "",
+        "pitcherGanador": "Saul Garcia",
+        "pitcherPerdedor": "Kevin Valdez",
         "pitcherSalvador": "",
-        "finalizado": false,
-        "estado": "desconocido"
+        "finalizado": true,
+        "estado": "finalizado"
     }
 ];
