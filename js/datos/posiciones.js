@@ -5,12 +5,12 @@ export const POSICIONES = [
     {
         "numero": 1,
         "nombre": "Leones",
-        "jj": "48",
+        "jj": "49",
         "jg": "30",
-        "jp": "18",
-        "pct": ".625",
+        "jp": "19",
+        "pct": ".612",
         "dif": "-",
-        "racha": "P1"
+        "racha": "P2"
     },
     {
         "numero": 2,
@@ -19,7 +19,7 @@ export const POSICIONES = [
         "jg": "28",
         "jp": "21",
         "pct": ".571",
-        "dif": "2.5",
+        "dif": "2.0",
         "racha": "G4"
     },
     {
@@ -29,7 +29,7 @@ export const POSICIONES = [
         "jg": "26",
         "jp": "23",
         "pct": ".531",
-        "dif": "4.5",
+        "dif": "4.0",
         "racha": "P6"
     },
     {
@@ -39,18 +39,18 @@ export const POSICIONES = [
         "jg": "25",
         "jp": "24",
         "pct": ".510",
-        "dif": "5.5",
+        "dif": "5.0",
         "racha": "G1"
     },
     {
         "numero": 5,
         "nombre": "Magallanes",
-        "jj": "48",
-        "jg": "24",
+        "jj": "49",
+        "jg": "25",
         "jp": "24",
-        "pct": ".500",
-        "dif": "6.0",
-        "racha": "G1"
+        "pct": ".510",
+        "dif": "5.0",
+        "racha": "G2"
     },
     {
         "numero": 6,
@@ -59,7 +59,7 @@ export const POSICIONES = [
         "jg": "22",
         "jp": "26",
         "pct": ".458",
-        "dif": "8.0",
+        "dif": "7.5",
         "racha": "P2"
     },
     {
@@ -69,7 +69,7 @@ export const POSICIONES = [
         "jg": "22",
         "jp": "27",
         "pct": ".449",
-        "dif": "8.5",
+        "dif": "8.0",
         "racha": "G2"
     },
     {
@@ -79,7 +79,7 @@ export const POSICIONES = [
         "jg": "17",
         "jp": "31",
         "pct": ".354",
-        "dif": "13.0",
+        "dif": "12.5",
         "racha": "P1"
     }
 ];
