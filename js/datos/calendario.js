@@ -1,27 +1,7 @@
 export const CALENDARIO = [
     {
-        "fecha": "18 Dic 2026",
-        "hora": "7:00 PM",
-        "visitante": "Leones",
-        "local": "Tigres",
-        "lugar": "Estadio José Pérez Colmenares",
-        "transmision": "Venevisión",
-        "enVivo": false,
-        "finalizado": false
-    },
-    {
-        "fecha": "18 Dic 2026",
-        "hora": "7:00 PM",
-        "visitante": "Bravos",
-        "local": "Cardenales",
-        "lugar": "Estadio Antonio Herrera Gutiérrez",
-        "transmision": "IVC / Venezolana TV",
-        "enVivo": false,
-        "finalizado": false
-    },
-    {
-        "fecha": "18 Dic 2026",
-        "hora": "7:00 PM",
+        "fecha": "19 Dic 2026",
+        "hora": "1:00 PM",
         "visitante": "Navegantes",
         "local": "Águilas",
         "lugar": "Estadio Luis Aparicio",
@@ -30,12 +10,32 @@ export const CALENDARIO = [
         "finalizado": false
     },
     {
-        "fecha": "18 Dic 2026",
-        "hora": "7:00 PM",
+        "fecha": "19 Dic 2026",
+        "hora": "6:00 PM",
         "visitante": "Caribes",
+        "local": "Tigres",
+        "lugar": "Estadio José Pérez Colmenares",
+        "transmision": "Baseball",
+        "enVivo": false,
+        "finalizado": false
+    },
+    {
+        "fecha": "19 Dic 2026",
+        "hora": "6:00 PM",
+        "visitante": "Bravos",
         "local": "Tiburones",
         "lugar": "Estadio Universitario",
-        "transmision": "Baseball / Meridiano TV",
+        "transmision": "Televen",
+        "enVivo": false,
+        "finalizado": false
+    },
+    {
+        "fecha": "19 Dic 2026",
+        "hora": "8:00 PM",
+        "visitante": "Leones",
+        "local": "Cardenales",
+        "lugar": "Estadio Antonio Herrera Gutiérrez",
+        "transmision": "IVC",
         "enVivo": false,
         "finalizado": false
     }
