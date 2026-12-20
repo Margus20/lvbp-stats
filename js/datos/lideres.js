@@ -1,6 +1,6 @@
 // ============================================
 // LÍDERES ESTADÍSTICOS - ACTUALIZACIÓN AUTOMÁTICA
-// Actualizado: 2026-12-19 14:00:58
+// Actualizado: 2026-12-20 11:14:22
 // ============================================
 
 export const LIDERES = {
@@ -10,14 +10,14 @@ export const LIDERES = {
         {"posicion": 3, "nombre": "A. Reyes (MAG)", "equipo": "navegantes", "valor": "12"}
     ],
     hits: [
-        {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "81"},
-        {"posicion": 2, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "67"},
-        {"posicion": 3, "nombre": "J. Barrosa (LAG)", "equipo": "tiburones", "valor": "65"}
+        {"posicion": 1, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "82"},
+        {"posicion": 2, "nombre": "L. Cedrola (ARA)", "equipo": "tigres", "valor": "69"},
+        {"posicion": 3, "nombre": "J. Barrosa (LAG)", "equipo": "tiburones", "valor": "66"}
     ],
     dobles: [
         {"posicion": 1, "nombre": "L. Cedeño (CAR)", "equipo": "leones", "valor": "18"},
-        {"posicion": 2, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "16"},
-        {"posicion": 3, "nombre": "H. Rodriguez (ANZ)", "equipo": "caribes", "valor": "15"}
+        {"posicion": 2, "nombre": "H. Rodriguez (ANZ)", "equipo": "caribes", "valor": "16"},
+        {"posicion": 3, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": "16"}
     ],
     triples: [
         {"posicion": 1, "nombre": "Y. Daza (CAR)", "equipo": "leones", "valor": "5"},
@@ -40,24 +40,24 @@ export const LIDERES = {
         {"posicion": 3, "nombre": "A. Corredor (CAR)", "equipo": "leones", "valor": "32"}
     ],
     ponchesBateo: [
-        {"posicion": 1, "nombre": "L. Sosa (CAR)", "equipo": "leones", "valor": "56"},
-        {"posicion": 2, "nombre": "L. Valera (ANZ)", "equipo": "caribes", "valor": "52"},
-        {"posicion": 3, "nombre": "G. Hernández (ARA)", "equipo": "tigres", "valor": "50"}
+        {"posicion": 1, "nombre": "L. Sosa (CAR)", "equipo": "leones", "valor": "58"},
+        {"posicion": 2, "nombre": "M. Gómez (MAR)", "equipo": "bravos", "valor": "54"},
+        {"posicion": 3, "nombre": "L. Valera (ANZ)", "equipo": "caribes", "valor": "54"}
     ],
     average: [
-        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".400"},
-        {"posicion": 2, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": ".389"},
-        {"posicion": 3, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": ".375"}
+        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".397"},
+        {"posicion": 2, "nombre": "A. Estrada (ZUL)", "equipo": "aguilas", "valor": ".392"},
+        {"posicion": 3, "nombre": "S. Muzziotti (LAG)", "equipo": "tiburones", "valor": ".373"}
     ],
     slugging: [
-        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".676"},
-        {"posicion": 2, "nombre": "R. Odor (MAG)", "equipo": "navegantes", "valor": ".659"},
-        {"posicion": 3, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": ".628"}
+        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": ".671"},
+        {"posicion": 2, "nombre": "R. Odor (MAG)", "equipo": "navegantes", "valor": ".644"},
+        {"posicion": 3, "nombre": "C. Pérez (MAR)", "equipo": "bravos", "valor": ".624"}
     ],
     ops: [
-        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "1.176"},
-        {"posicion": 2, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "1.092"},
-        {"posicion": 3, "nombre": "R. Odor (MAG)", "equipo": "navegantes", "valor": "1.086"}
+        {"posicion": 1, "nombre": "V. Bericoto (CAR)", "equipo": "leones", "valor": "1.168"},
+        {"posicion": 2, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "1.076"},
+        {"posicion": 3, "nombre": "R. Odor (MAG)", "equipo": "navegantes", "valor": "1.066"}
     ],
     efectividad: [
         {"posicion": 1, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": "5.05"},
