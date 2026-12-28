@@ -10,7 +10,7 @@ import { CANALES } from '../../datos/canales.js';
 import { getLogo, getColor, getColorTexto } from '../utils.js';
 
 // ============================================
-// 🆕 FUNCIÓN ROBUSTA: Acepta "29 Dic 2026" Y "29 de diciembre 2026"
+// FUNCIÓN ROBUSTA: Acepta "29 Dic 2026" Y "29 de diciembre 2026"
 // Nunca devuelve "INVALID DATE"
 // ============================================
 function formatearFechaLarga(fechaCorta) {
@@ -25,7 +25,7 @@ function formatearFechaLarga(fechaCorta) {
 
     const mesesCompletos = {
         'enero': 0, 'febrero': 1, 'marzo': 2, 'abril': 3, 'mayo': 4,
-        'junio': 5, 'jul':': 6, 'agosto': 7, 'septiembre': 8,
+        'junio': 5, 'julio': 6, 'agosto': 7, 'septiembre': 8,
         'octubre': 9, 'noviembre': 10, 'diciembre': 11
     };
 
@@ -58,13 +58,13 @@ function formatearFechaLarga(fechaCorta) {
     return fecha.toLocaleDateString('es-ES', opciones).toUpperCase();
 }
 
-// 🆕 Formatea un objeto Date real (para la fecha de hoy en días de descanso)
+// Formatea un objeto Date real (para la fecha de hoy en días de descanso)
 function formatearFechaDesdeDate(date) {
     const opciones = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
     return date.toLocaleDateString('es-ES', opciones).toUpperCase();
 }
 
-// 🆕 Genera la tarjeta de descanso cuando no hay juegos ese día
+// Genera la tarjeta de descanso cuando no hay juegos ese día
 function crearTarjetaDescanso(fechaTexto) {
     const card = document.createElement("div");
     card.className = "juego-card descanso-card";
@@ -92,12 +92,12 @@ export function renderCalendarioComodin() {
     if (!container) return;
     container.innerHTML = '';
 
-    // 🆕 FILTRO CLAVE: solo juegos pendientes (no finalizados).
-    // Así, cuando el bot marque el martes 29 como finalizado,
+    // FILTRO CLAVE: solo juegos pendientes (no finalizados).
+    // Cuando el bot marque el martes 29 como finalizado,
     // el render pasa automáticamente al miércoles 30.
     const juegosPendientes = CALENDARIO_COMODIN.filter(j => !j.finalizado);
 
-    // 🆕 CASO DE DÍA SIN JUEGOS: no hay pendientes
+    // CASO DE DÍA SIN JUEGOS: no hay pendientes
     if (juegosPendientes.length === 0) {
         const hoy = new Date();
         const fechaHoy = formatearFechaDesdeDate(hoy);
@@ -108,8 +108,8 @@ export function renderCalendarioComodin() {
         return;
     }
 
-    // 🆕 CASO NORMAL: mostrar SOLO el próximo juego pendiente.
-    // Con un solo juego, el título sale automáticamente con la fecha larga.
+    // CASO NORMAL: mostrar SOLO el próximo juego pendiente.
+    // Con un solo juego, el título sale con la fecha larga.
     const proximoJuego = juegosPendientes[0];
     const juegosAMostrar = [proximoJuego];
 
