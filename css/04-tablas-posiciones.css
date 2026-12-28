@@ -146,3 +146,14 @@ tr:hover { filter: brightness(0.95); transform: scale(1.01); transition: all 0.2
         font-size: 0.75rem;
     }
 }
+
+/* ========================================== */
+/* 🆕 SERIE DEL COMODÍN */
+/* ========================================== */
+
+/* Quita la rayita blanca debajo de cada celda en la tabla del comodín.
+   Apunta solo a #tabla-posiciones-comodin, así NO afecta
+   la tabla de la temporada regular (#tabla-posiciones / #posiciones-body). */
+#tabla-posiciones-comodin td {
+    border-bottom: none !important;
+}
