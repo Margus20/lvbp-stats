@@ -60,7 +60,7 @@ export const LIDERES = {
         {"posicion": 3, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "1.067"}
     ],
     efectividad: [
-        {"posicion": 1, "nombre": "R. Williams (ARA)", "equipo": "aguilas", "valor": "4.25"},
+        {"posicion": 1, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": "4.25"},
         {"posicion": 2, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "5.84"},
         {"posicion": 3, "nombre": "J. Gonzalez (ARA)", "equipo": "tigres", "valor": "5.18"}
     ],
@@ -96,7 +96,7 @@ export const LIDERES = {
     ],
     averageContra: [
         {"posicion": 1, "nombre": "F. Doubront (MAR)", "equipo": "bravos", "valor": ".262"},
-        {"posicion": 2, "nombre": "R. Williams (ARA)", "equipo": "aguilas", "valor": ".263"},
+        {"posicion": 2, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": ".263"},
         {"posicion": 3, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": ".274"}
     ],
 };
