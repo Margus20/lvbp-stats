@@ -10,14 +10,14 @@ export const RESULTADOS_COMODIN = [
         "fecha": "29 de diciembre 2026",
         "visitante": "magallanes",
         "local": "tiburones",
-        "scoreVisitante": "",
-        "scoreLocal": "",
+        "scoreVisitante": "0",
+        "scoreLocal": "0",
         "innings": "",
         "pitcherGanador": "",
         "pitcherPerdedor": "",
         "pitcherSalvador": "",
         "finalizado": false,
-        "estado": "pendiente"
+        "estado": "programado"
     },
     {
         "tipo": "juego",
