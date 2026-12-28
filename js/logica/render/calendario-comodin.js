@@ -25,7 +25,7 @@ function formatearFechaLarga(fechaCorta) {
 
     const mesesCompletos = {
         'enero': 0, 'febrero': 1, 'marzo': 2, 'abril': 3, 'mayo': 4,
-        'junio': 5, 'julio': 6, 'agosto': 7, 'septiembre': 8,
+        'junio': 5, 'jul':': 6, 'agosto': 7, 'septiembre': 8,
         'octubre': 9, 'noviembre': 10, 'diciembre': 11
     };
 
@@ -92,8 +92,13 @@ export function renderCalendarioComodin() {
     if (!container) return;
     container.innerHTML = '';
 
-    // 🆕 CASO DE DÍA SIN JUEGOS: el array llega vacío
-    if (CALENDARIO_COMODIN.length === 0) {
+    // 🆕 FILTRO CLAVE: solo juegos pendientes (no finalizados).
+    // Así, cuando el bot marque el martes 29 como finalizado,
+    // el render pasa automáticamente al miércoles 30.
+    const juegosPendientes = CALENDARIO_COMODIN.filter(j => !j.finalizado);
+
+    // 🆕 CASO DE DÍA SIN JUEGOS: no hay pendientes
+    if (juegosPendientes.length === 0) {
         const hoy = new Date();
         const fechaHoy = formatearFechaDesdeDate(hoy);
         if (titulo) {
@@ -103,9 +108,13 @@ export function renderCalendarioComodin() {
         return;
     }
 
-    // 🆕 CASO NORMAL: hay juegos
-    if (titulo && CALENDARIO_COMODIN.length > 0) {
-        const fechasUnicas = [...new Set(CALENDARIO_COMODIN.map(j => j.fecha))];
+    // 🆕 CASO NORMAL: mostrar SOLO el próximo juego pendiente.
+    // Con un solo juego, el título sale automáticamente con la fecha larga.
+    const proximoJuego = juegosPendientes[0];
+    const juegosAMostrar = [proximoJuego];
+
+    if (titulo && juegosAMostrar.length > 0) {
+        const fechasUnicas = [...new Set(juegosAMostrar.map(j => j.fecha))];
         let textoFecha;
         if (fechasUnicas.length === 1) {
             textoFecha = formatearFechaLarga(fechasUnicas[0]);
@@ -115,7 +124,7 @@ export function renderCalendarioComodin() {
         titulo.innerHTML = `<img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-seccion"> <span class="titulo-jornada-texto">JORNADA - ${textoFecha}</span>`;
     }
 
-    CALENDARIO_COMODIN.forEach(j => {
+    juegosAMostrar.forEach(j => {
         const card = document.createElement("div");
         card.className = "juego-card" + (j.enVivo ? " en-vivo" : "") + (j.finalizado ? " finalizado" : "");
 
