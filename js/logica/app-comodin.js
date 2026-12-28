@@ -1,5 +1,7 @@
 // ============================================
 // ORQUESTADOR ESPECÍFICO PARA LA SERIE DEL COMODÍN
+// Con imports dinámicos + panel de diagnóstico
+// Si una sección falla, las demás siguen pintando
 // ============================================
 
 import { FASE_ACTUAL } from '../datos/fase-actual.js';
@@ -10,11 +12,6 @@ import {
     renderLideres, 
     renderPublicidad 
 } from './render/index.js';
-
-// 🆕 Renders propios del comodín (leen de los archivos -comodin)
-import { renderPosicionesComodin } from './render/posiciones-comodin.js';
-import { renderCalendarioComodin } from './render/calendario-comodin.js';
-import { renderResultadosComodin } from './render/resultados-comodin.js';
 
 import { compartirEnRed, compartirSeccion, renderizarBotonesCompartir } from './compartir.js';
 
@@ -52,9 +49,51 @@ window.cerrarArticulo = function() {
 };
 
 // ============================================
+// 🆕 PANEL DE DIAGNÓSTICO
+// ============================================
+const diagnostico = [];
+
+function crearPanelDiagnostico() {
+    const panel = document.createElement('div');
+    panel.id = 'panel-diagnostico';
+    panel.style.cssText = `
+        position: fixed; bottom: 16px; left: 16px; z-index: 9999;
+        background: #1a1a1a; color: #fff; border: 1px solid #444;
+        border-radius: 10px; padding: 12px 16px; font-size: 0.75rem;
+        font-family: monospace; max-width: 320px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    `;
+    panel.innerHTML = `<div style="font-weight:bold;margin-bottom:6px;color:#f9a825;">🔧 Diagnóstico Comodín</div><div id="diag-lista" style="line-height:1.6;"></div>`;
+    document.body.appendChild(panel);
+}
+
+function pintarDiagnostico() {
+    const lista = document.getElementById('diag-lista');
+    if (!lista) return;
+    lista.innerHTML = diagnostico.map(d => `<div>${d}</div>`).join('');
+}
+
+// 🆕 Helper: carga un módulo de forma aislada, si falla no tumba a los demás
+async function cargarSeccion(nombre, ruta, fn) {
+    try {
+        const mod = await import(ruta);
+        if (typeof mod[fn] !== 'function') {
+            throw new Error(`export "${fn}" no encontrado en ${ruta}`);
+        }
+        mod[fn]();
+        diagnostico.push(`✅ ${nombre}`);
+    } catch (e) {
+        console.error(`❌ ${nombre}:`, e);
+        diagnostico.push(`❌ ${nombre}: ${e.message}`);
+    }
+    pintarDiagnostico();
+}
+
+// ============================================
 // FUNCIÓN DE INICIALIZACIÓN PRINCIPAL
 // ============================================
-function inicializarComodin() {
+async function inicializarComodin() {
+    crearPanelDiagnostico();
+
     // Badge del header específico para esta página
     const badgeTitulo = document.getElementById('faseTitulo');
     if (badgeTitulo) {
@@ -69,19 +108,39 @@ function inicializarComodin() {
         });
     }
     
-    // 2. Renderizar todas las secciones
+    // 2. Renderizar secciones del comodín (carga aislada)
+    await cargarSeccion('Posiciones comodín', './render/posiciones-comodin.js', 'renderPosicionesComodin');
+    await cargarSeccion('Calendario comodín', './render/calendario-comodin.js', 'renderCalendarioComodin');
+    await cargarSeccion('Resultados comodín', './render/resultados-comodin.js', 'renderResultadosComodin');
+
+    // 3. Renderizar secciones compartidas (carga normal)
     try {
-        renderPosicionesComodin();
-        renderResultadosComodin();
-        renderCalendarioComodin();
         renderNoticias();
-        renderLideres();
-        renderPublicidad();
-    } catch (error) {
-        console.error("Error al renderizar secciones:", error);
+        diagnostico.push('✅ Noticias');
+    } catch (e) {
+        console.error('❌ Noticias:', e);
+        diagnostico.push('❌ Noticias: ' + e.message);
     }
-    
-    // 3. Botones de compartir
+
+    try {
+        renderLideres();
+        diagnostico.push('✅ Líderes');
+    } catch (e) {
+        console.error('❌ Líderes:', e);
+        diagnostico.push('❌ Líderes: ' + e.message);
+    }
+
+    try {
+        renderPublicidad();
+        diagnostico.push('✅ Publicidad');
+    } catch (e) {
+        console.error('❌ Publicidad:', e);
+        diagnostico.push('❌ Publicidad: ' + e.message);
+    }
+
+    pintarDiagnostico();
+
+    // 4. Botones de compartir
     try {
         renderizarBotonesCompartir();
     } catch (error) {
