@@ -157,3 +157,11 @@ tr:hover { filter: brightness(0.95); transform: scale(1.01); transition: all 0.2
 #tabla-posiciones-comodin td {
     border-bottom: none !important;
 }
+
+/* Replica en el comodín la regla de la regular que anula el relleno de la
+   primera celda, para que el badge dorado llene toda la celda y la fila
+   quede del mismo grosor que la temporada regular. */
+#comodin-body tr td:first-child {
+    padding: 0 !important;
+    vertical-align: stretch;
+}
