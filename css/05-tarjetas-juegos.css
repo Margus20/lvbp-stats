@@ -281,3 +281,15 @@
     font-size: 0.75rem; 
     font-weight: bold; 
 }
+
+/* ========================================== */
+/* 🆕 SERIE DEL COMODÍN */
+/* ========================================== */
+
+/* Fuerza una sola columna en el calendario del comodín para que la
+   tarjeta única abarque todo el ancho. Apunta solo a
+   #calendario-comodin-container, así NO afecta la rejilla de dos
+   columnas de la temporada regular. */
+#calendario-comodin-container {
+    grid-template-columns: 1fr !important;
+}
