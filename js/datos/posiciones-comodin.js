@@ -16,7 +16,7 @@ export const POSICIONES_COMODIN = [
         "jr": 0,
         "racha": "G1",
         "posicion": 5,
-        "claseFila": "pos-comodin"
+        "claseFila": "fila-tiburones"
     },
     {
         "nombre": "Magallanes",
@@ -29,7 +29,7 @@ export const POSICIONES_COMODIN = [
         "jr": 0,
         "racha": "P4",
         "posicion": 6,
-        "claseFila": "pos-comodin"
+        "claseFila": "fila-magallanes"
     }
 ];
 
