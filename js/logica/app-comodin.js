@@ -3,55 +3,26 @@
 // ============================================
 
 import { FASE_ACTUAL } from '../datos/fase-actual.js';
-import { POSICIONES, TOTAL_JUEGOS_FASE } from '../datos/posiciones.js';
 import { NOTICIAS } from '../datos/noticias.js';
 
 import { 
     renderNoticias, 
-    renderResultados, 
-    renderCalendario, 
     renderLideres, 
     renderPublicidad 
 } from './render/index.js';
 
+// 🆕 Renders propios del comodín (leen de los archivos -comodin)
+import { renderPosicionesComodin } from './render/posiciones-comodin.js';
+import { renderCalendarioComodin } from './render/calendario-comodin.js';
+import { renderResultadosComodin } from './render/resultados-comodin.js';
+
 import { compartirEnRed, compartirSeccion, renderizarBotonesCompartir } from './compartir.js';
-import { getEquipo, calcularDIF } from './utils.js';
 
 // ============================================
 // EXPOSICIÓN GLOBAL PARA EL HTML
 // ============================================
 window.compartirEnRed = compartirEnRed;
 window.compartirSeccion = compartirSeccion;
-
-// ============================================
-// 🆕 FUNCIÓN PERSONALIZADA: SOLO 5TO Y 6TO LUGAR
-// ============================================
-function renderPosicionesComodin() {
-    const tbody = document.getElementById("comodin-body");
-    if (!tbody) return;
-    tbody.innerHTML = '';
-    
-    // Tomamos solo los índices 4 y 5 (que son el 5to y 6to lugar)
-    const equiposComodin = POSICIONES.slice(4, 6);
-    const lider = POSICIONES[0];
-
-    equiposComodin.forEach((pos) => {
-        const equipo = getEquipo(pos.nombre);
-        if (!equipo) return;
-        const pct = pos.pct || '.000';
-        const dif = calcularDIF(pos.jg, pos.jp, lider.jg, lider.jp);
-        
-        const tr = document.createElement("tr");
-        tr.className = equipo.claseFila;
-        
-        // Calculamos la posición real (índice + 1)
-        const numeroPosicion = POSICIONES.indexOf(pos) + 1; 
-        let posClase = 'pos-comodin'; // Siempre se pintará de amarillo (zona comodín)
-
-        tr.innerHTML = `<td><span class="pos-badge ${posClase}">${numeroPosicion}</span></td><td class="equipo-con-logo"><img src="${equipo.logo}" alt="${equipo.nombre}" class="logo-small"><span>${equipo.nombreCorto}</span></td><td>${pos.jj}</td><td>${pos.jg}</td><td>${pos.jp}</td><td>${pct}</td><td>${dif}</td><td>${pos.racha}</td>`;
-        tbody.appendChild(tr);
-    });
-}
 
 // ============================================
 // MANEJO DE COMENTARIOS Y ARTÍCULOS
@@ -84,7 +55,7 @@ window.cerrarArticulo = function() {
 // FUNCIÓN DE INICIALIZACIÓN PRINCIPAL
 // ============================================
 function inicializarComodin() {
-    // 🆕 Cambiamos el texto del badge del header para esta página
+    // Badge del header específico para esta página
     const badgeTitulo = document.getElementById('faseTitulo');
     if (badgeTitulo) {
         badgeTitulo.textContent = "SERIE DEL COMODÍN";
@@ -100,10 +71,10 @@ function inicializarComodin() {
     
     // 2. Renderizar todas las secciones
     try {
-        renderPosicionesComodin(); // 🎯 Usamos la función personalizada
+        renderPosicionesComodin();
+        renderResultadosComodin();
+        renderCalendarioComodin();
         renderNoticias();
-        renderResultados();
-        renderCalendario();
         renderLideres();
         renderPublicidad();
     } catch (error) {
