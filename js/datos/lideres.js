@@ -1,6 +1,6 @@
 // ============================================
 // LÍDERES ESTADÍSTICOS - ACTUALIZACIÓN AUTOMÁTICA
-// Actualizado: 2026-12-28 10:53:21
+// Actualizado: 2026-12-28 15:40:00
 // ============================================
 
 export const LIDERES = {
@@ -60,19 +60,19 @@ export const LIDERES = {
         {"posicion": 3, "nombre": "G. Gonzalez (ANZ)", "equipo": "caribes", "valor": "1.067"}
     ],
     efectividad: [
-        {"posicion": 1, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": "5.05"},
-        {"posicion": 2, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "5.13"},
+        {"posicion": 1, "nombre": "R. Williams (ARA)", "equipo": "aguilas", "valor": "4.25"},
+        {"posicion": 2, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "5.84"},
         {"posicion": 3, "nombre": "J. Gonzalez (ARA)", "equipo": "tigres", "valor": "5.18"}
     ],
     victorias: [
-        {"posicion": 1, "nombre": "C. Mejía (ARA)", "equipo": "tigres", "valor": "5"},
-        {"posicion": 2, "nombre": "F. Doubront (MAR)", "equipo": "bravos", "valor": "4"},
-        {"posicion": 3, "nombre": "3 EMPATADOS EN (4)", "equipo": "empate", "valor": "4"}
+        {"posicion": 1, "nombre": "C. Mejías (ARA)", "equipo": "tigres", "valor": "5"},
+        {"posicion": 2, "nombre": "G. Rodríguez (LAR)", "equipo": "cardenales", "valor": "5"},
+        {"posicion": 3, "nombre": "E. Sifontes (ANZ)", "equipo": "caribes", "valor": "5"}
     ],
     salvados: [
-        {"posicion": 1, "nombre": "F. Vázquez (MAG)", "equipo": "navegantes", "valor": "8"},
-        {"posicion": 2, "nombre": "S. Bracho (ZUL)", "equipo": "aguilas", "valor": "7"},
-        {"posicion": 3, "nombre": "L. Pacheco (ARA)", "equipo": "tigres", "valor": "7"}
+        {"posicion": 1, "nombre": "S. Bracho (ZUL)", "equipo": "aguilas", "valor": "12"},
+        {"posicion": 2, "nombre": "L. Pacheco (ARA)", "equipo": "tigres", "valor": "11"},
+        {"posicion": 3, "nombre": "F. Vázquez (MAG)", "equipo": "navegantes", "valor": "8"}
     ],
     inningsLanzados: [
         {"posicion": 1, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "47.1"},
@@ -80,14 +80,14 @@ export const LIDERES = {
         {"posicion": 3, "nombre": "F. Doubront (MAR)", "equipo": "bravos", "valor": "36.1"}
     ],
     ponchesPitching: [
-        {"posicion": 1, "nombre": "G. Velásquez (ZUL)", "equipo": "aguilas", "valor": "37"},
-        {"posicion": 2, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "36"},
-        {"posicion": 3, "nombre": "J. García (MAR)", "equipo": "bravos", "valor": "33"}
+        {"posicion": 1, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": "47"},
+        {"posicion": 2, "nombre": "G. Velásquez (ZUL)", "equipo": "aguilas", "valor": "43"},
+        {"posicion": 3, "nombre": "J. García (MAR)", "equipo": "bravos", "valor": "38"}
     ],
     hold: [
-        {"posicion": 1, "nombre": "Y. Pantoja (ANZ)", "equipo": "caribes", "valor": "8"},
-        {"posicion": 2, "nombre": "D. Juárez (ARA)", "equipo": "tigres", "valor": "7"},
-        {"posicion": 3, "nombre": "4 EMPATADOS EN (6)", "equipo": "empate", "valor": "6"}
+        {"posicion": 1, "nombre": "Y. Pantoja (ANZ)", "equipo": "caribes", "valor": "12"},
+        {"posicion": 2, "nombre": "D. Juárez (ARA)", "equipo": "tigres", "valor": "10"},
+        {"posicion": 3, "nombre": "E. Salazar (ANZ)", "equipo": "caribes", "valor": "8"}
     ],
     whip: [
         {"posicion": 1, "nombre": "F. Doubront (MAR)", "equipo": "bravos", "valor": "1.38"},
@@ -96,7 +96,7 @@ export const LIDERES = {
     ],
     averageContra: [
         {"posicion": 1, "nombre": "F. Doubront (MAR)", "equipo": "bravos", "valor": ".262"},
-        {"posicion": 2, "nombre": "R. Williams (ARA)", "equipo": "tigres", "valor": ".263"},
+        {"posicion": 2, "nombre": "R. Williams (ARA)", "equipo": "aguilas", "valor": ".263"},
         {"posicion": 3, "nombre": "J. Guerra (MAR)", "equipo": "bravos", "valor": ".274"}
     ],
 };
