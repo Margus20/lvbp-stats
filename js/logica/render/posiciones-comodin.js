@@ -18,6 +18,9 @@ export function renderPosicionesComodin() {
         const pct = pos.pct || '.000';
         // Usamos el DIF que ya viene precalculado en el archivo
         const dif = pos.dif || '-';
+        // 🆕 La posición real viene del dato (5to y 6to), no del índice de la lista.
+        // Si el dato no tuviera el campo, cae al índice como respaldo.
+        const numeroPos = pos.posicion || (i + 1);
 
         const tr = document.createElement("tr");
         tr.className = equipo.claseFila || 'pos-comodin';
@@ -26,7 +29,7 @@ export function renderPosicionesComodin() {
         const posClase = 'pos-comodin';
 
         tr.innerHTML = `
-            <td><span class="pos-badge ${posClase}">${i + 1}</span></td>
+            <td><span class="pos-badge ${posClase}">${numeroPos}</span></td>
             <td class="equipo-con-logo">
                 <img src="${equipo.logo}" alt="${equipo.nombre}" class="logo-small">
                 <span>${equipo.nombreCorto}</span>
