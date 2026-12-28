@@ -221,3 +221,19 @@
         height: 3rem;
     }
 }
+
+/* ========================================== */
+/* 🆕 OCULTAR PUBLICIDAD (REVERSIBLE) */
+/* Para reactivar la publicidad en octubre, */
+/* borra SOLO este bloque final. El resto del */
+/* archivo queda intacto y el aside vuelve a */
+/* aparecer en todas las páginas a la vez. */
+/* ========================================== */
+#sidebar-publicidad,
+.sidebar-publicidad {
+    display: none !important;
+}
+
+.main-layout {
+    display: block !important;
+}
