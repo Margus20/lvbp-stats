@@ -11,7 +11,7 @@ export const CALENDARIO_COMODIN = [
         "visitante": "Magallanes",
         "local": "Tiburones",
         "lugar": "Estadio Universitario",
-        "transmision": "IVC",
+        "transmision": "IVC / Televen / BYM Sport",
         "enVivo": false,
         "finalizado": false,
         "scoreVisitante": "",
