@@ -1,9 +1,11 @@
 // ============================================
 // ORQUESTADOR ESPECÍFICO PARA EL ROUND ROBIN
+// Carga aislada: si una sección falla, las demás pintan
+// Diagnóstico en consola (sin panel en pantalla)
+// Con botón flotante de navegación
 // ============================================
 
 import { FASE_ACTUAL } from '../datos/fase-actual.js';
-import { POSICIONES, TOTAL_JUEGOS_FASE } from '../datos/posiciones.js';
 import { NOTICIAS } from '../datos/noticias.js';
 
 import { 
@@ -14,44 +16,16 @@ import {
     renderPublicidad 
 } from './render/index.js';
 
+// 🆕 Render propio del round robin (lee del dato nuevo)
+import { renderPosicionesRoundRobin } from './render/posiciones-round-robin.js';
+
 import { compartirEnRed, compartirSeccion, renderizarBotonesCompartir } from './compartir.js';
-import { getEquipo, calcularDIF } from './utils.js';
 
 // ============================================
 // EXPOSICIÓN GLOBAL PARA EL HTML
 // ============================================
 window.compartirEnRed = compartirEnRed;
 window.compartirSeccion = compartirSeccion;
-
-// ============================================
-// 🆕 FUNCIÓN PERSONALIZADA: SOLO TOP 5 (ROUND ROBIN)
-// ============================================
-function renderPosicionesRoundRobin() {
-    const tbody = document.getElementById("round-robin-body");
-    if (!tbody) return;
-    tbody.innerHTML = '';
-    
-    // 🎯 Tomamos los primeros 5 índices (del 0 al 4)
-    const equiposRoundRobin = POSICIONES.slice(0, 5);
-    const lider = POSICIONES[0];
-
-    equiposRoundRobin.forEach((pos) => {
-        const equipo = getEquipo(pos.nombre);
-        if (!equipo) return;
-        const pct = pos.pct || '.000';
-        const dif = calcularDIF(pos.jg, pos.jp, lider.jg, lider.jp);
-        
-        const tr = document.createElement("tr");
-        tr.className = equipo.claseFila;
-        
-        // Calculamos la posición real
-        const numeroPosicion = POSICIONES.indexOf(pos) + 1; 
-        let posClase = 'pos-clasificacion'; // Se pintará de verde (zona alta)
-
-        tr.innerHTML = `<td><span class="pos-badge ${posClase}">${numeroPosicion}</span></td><td class="equipo-con-logo"><img src="${equipo.logo}" alt="${equipo.nombre}" class="logo-small"><span>${equipo.nombreCorto}</span></td><td>${pos.jj}</td><td>${pos.jg}</td><td>${pos.jp}</td><td>${pct}</td><td>${dif}</td><td>${pos.racha}</td>`;
-        tbody.appendChild(tr);
-    });
-}
 
 // ============================================
 // MANEJO DE COMENTARIOS Y ARTÍCULOS
@@ -81,10 +55,27 @@ window.cerrarArticulo = function() {
 };
 
 // ============================================
+// CARGA AISLADA: si un módulo falla, los demás pintan
+// El resultado queda solo en la consola del navegador
+// ============================================
+async function cargarSeccion(nombre, ruta, fn) {
+    try {
+        const mod = await import(ruta);
+        if (typeof mod[fn] !== 'function') {
+            throw new Error(`export "${fn}" no encontrado en ${ruta}`);
+        }
+        mod[fn]();
+        console.log(`✅ ${nombre}`);
+    } catch (e) {
+        console.error(`❌ ${nombre}:`, e);
+    }
+}
+
+// ============================================
 // FUNCIÓN DE INICIALIZACIÓN PRINCIPAL
 // ============================================
-function inicializarRoundRobin() {
-    // 🆕 Cambiamos el texto del badge del header para esta página
+async function inicializarRoundRobin() {
+    // Badge del header específico para esta página
     const badgeTitulo = document.getElementById('faseTitulo');
     if (badgeTitulo) {
         badgeTitulo.textContent = "ROUND ROBIN";
@@ -98,26 +89,53 @@ function inicializarRoundRobin() {
         });
     }
     
-    // 2. Renderizar todas las secciones
+    // 2. Renderizar posiciones del round robin (carga aislada)
+    await cargarSeccion('Posiciones round robin', './render/posiciones-round-robin.js', 'renderPosicionesRoundRobin');
+
+    // 3. Renderizar secciones compartidas (siguen leyendo de la regular por ahora)
     try {
-        renderPosicionesRoundRobin(); // 🎯 Usamos la función personalizada (Top 5)
         renderNoticias();
-        renderResultados();
-        renderCalendario();
-        renderLideres();
-        renderPublicidad();
-    } catch (error) {
-        console.error("Error al renderizar secciones:", error);
+        console.log('✅ Noticias');
+    } catch (e) {
+        console.error('❌ Noticias:', e);
     }
-    
-    // 3. Botones de compartir
+
+    try {
+        renderResultados();
+        console.log('✅ Resultados');
+    } catch (e) {
+        console.error('❌ Resultados:', e);
+    }
+
+    try {
+        renderCalendario();
+        console.log('✅ Calendario');
+    } catch (e) {
+        console.error('❌ Calendario:', e);
+    }
+
+    try {
+        renderLideres();
+        console.log('✅ Líderes');
+    } catch (e) {
+        console.error('❌ Líderes:', e);
+    }
+
+    try {
+        renderPublicidad();
+        console.log('✅ Publicidad');
+    } catch (e) {
+        console.error('❌ Publicidad:', e);
+    }
+
+    // 4. Botones de compartir
     try {
         renderizarBotonesCompartir();
     } catch (error) {
         console.error("Error en botones compartir:", error);
     }
 
-    // 4. Crear el botón flotante de navegación
+    // 5. Crear el botón flotante de navegación
     try {
         if (!document.querySelector('.boton-flotante-nav')) {
             const contenedor = document.createElement('div');
@@ -126,11 +144,11 @@ function inicializarRoundRobin() {
             const menu = document.createElement('div');
             menu.className = 'menu-flotante';
             menu.innerHTML = `
-                <div class="menu-flotante-item" data-target="noticias"><i class="fas fa-newspaper"></i> <span>Noticias</span></div>
-                <div class="menu-flotante-item" data-target="posiciones-rr"><i class="fas fa-trophy"></i> <span>Top 5</span></div>
+                <div class="menu-flotante-item" data-target="seccion-noticias"><i class="fas fa-newspaper"></i> <span>Noticias</span></div>
+                <div class="menu-flotante-item" data-target="posiciones-rr"><i class="fas fa-trophy"></i> <span>Posiciones</span></div>
                 <div class="menu-flotante-item" data-target="resultados"><i class="fas fa-baseball-ball"></i> <span>Resultados</span></div>
                 <div class="menu-flotante-item" data-target="calendario"><i class="fas fa-calendar-alt"></i> <span>Calendario</span></div>
-                <div class="menu-flotante-item" data-target="estadisticas"><i class="fas fa-chart-bar"></i> <span>Estadísticas</span></div>
+                <div class="menu-flotante-item" data-target="estadisticas-placeholder"><i class="fas fa-chart-bar"></i> <span>Estadísticas</span></div>
                 <div class="menu-flotante-separador"></div>
                 <div class="menu-flotante-item" data-target="inicio"><i class="fas fa-arrow-up"></i> <span>Ir al inicio</span></div>
             `;
