@@ -10,7 +10,6 @@ import { NOTICIAS } from '../datos/noticias.js';
 
 import { 
     renderNoticias, 
-    renderLideres, 
     renderPublicidad 
 } from './render/index.js';
 
@@ -88,20 +87,14 @@ async function inicializarComodin() {
     await cargarSeccion('Posiciones comodín', './render/posiciones-comodin.js', 'renderPosicionesComodin');
     await cargarSeccion('Calendario comodín', './render/calendario-comodin.js', 'renderCalendarioComodin');
     await cargarSeccion('Resultados comodín', './render/resultados-comodin.js', 'renderResultadosComodin');
+    await cargarSeccion('Líderes comodín', './render/lideres-comodin.js', 'renderLideresComodin');
 
-    // 3. Renderizar secciones compartidas
+    // 3. Renderizar secciones compartidas (no cambian por fase)
     try {
         renderNoticias();
         console.log('✅ Noticias');
     } catch (e) {
         console.error('❌ Noticias:', e);
-    }
-
-    try {
-        renderLideres();
-        console.log('✅ Líderes');
-    } catch (e) {
-        console.error('❌ Líderes:', e);
     }
 
     try {
