@@ -14,22 +14,22 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Round Robin - Proyección Diaria | LVBP al Día</title>
+    <title>Round Robin - LVBP al Día</title>
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/logo_pag.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Estilos CSS (Versión 109 para forzar caché nueva) -->
-    <link rel="stylesheet" href="css/01-base.css?v=109">
-    <link rel="stylesheet" href="css/02-header-nav.css?v=109">
-    <link rel="stylesheet" href="css/03-noticias-articulos.css?v=109">
-    <link rel="stylesheet" href="css/04-tablas-posiciones.css?v=109">
-    <link rel="stylesheet" href="css/05-tarjetas-juegos.css?v=109">
-    <link rel="stylesheet" href="css/06-estadisticas-mascotas.css?v=109">
-    <link rel="stylesheet" href="css/07-sidebar-footer.css?v=109">
-    <link rel="stylesheet" href="css/08-boton-flotante.css?v=109">
+    <!-- Estilos CSS (Versión 110 para forzar caché nueva) -->
+    <link rel="stylesheet" href="css/01-base.css?v=110">
+    <link rel="stylesheet" href="css/02-header-nav.css?v=110">
+    <link rel="stylesheet" href="css/03-noticias-articulos.css?v=110">
+    <link rel="stylesheet" href="css/04-tablas-posiciones.css?v=110">
+    <link rel="stylesheet" href="css/05-tarjetas-juegos.css?v=110">
+    <link rel="stylesheet" href="css/06-estadisticas-mascotas.css?v=110">
+    <link rel="stylesheet" href="css/07-sidebar-footer.css?v=110">
+    <link rel="stylesheet" href="css/08-boton-flotante.css?v=110">
     
     <!-- Iconos de Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -67,19 +67,16 @@
             </section>
 
             <!-- ========================================== -->
-            <!-- 🆕 TABLA DE POSICIONES: SOLO ROUND ROBIN (Top 4) -->
+            <!-- 🆕 TABLA DE POSICIONES: ROUND ROBIN -->
             <!-- ========================================== -->
             <section id="posiciones-rr" class="seccion-oscura">
                 <div class="container">
                     <h2 class="titulo-seccion">
                         <img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" alt="LVBP" class="logo-seccion"> 
-                        Proyección: Round Robin
+                        Round Robin
                     </h2>
-                    <p style="text-align: center; color: #ccc; margin-bottom: 20px; font-size: 0.9rem;">
-                        Equipos que ocupan actualmente las 4 primeras posiciones (Clasificación directa). Se actualiza diariamente.
-                    </p>
                     <div class="tabla-container">
-                        <table id="tabla-posiciones">
+                        <table id="tabla-posiciones-rr">
                             <thead>
                                 <tr>
                                     <th>#</th>
@@ -89,10 +86,10 @@
                                     <th>JP</th>
                                     <th>PCT</th>
                                     <th>DIF</th>
+                                    <th>JR</th>
                                     <th>RACHA</th>
                                 </tr>
                             </thead>
-                            <!-- 🎯 EL ID "round-robin-body" ES LA CLAVE: El JS solo llenará esto con los índices 0, 1, 2 y 3 -->
                             <tbody id="round-robin-body"></tbody>
                         </table>
                     </div>
@@ -133,10 +130,9 @@
                 const footer = await fetch('componentes/footer.html').then(r => r.text());
                 document.getElementById('footer-placeholder').innerHTML = footer;
                 
-                // 🆕 Cargamos el script ESPECÍFICO para Round Robin
                 const scriptApp = document.createElement('script');
                 scriptApp.type = 'module';
-                scriptApp.src = 'js/logica/app-round-robin.js?v=109';
+                scriptApp.src = 'js/logica/app-round-robin.js?v=110';
                 document.body.appendChild(scriptApp);
 
             } catch (error) {
