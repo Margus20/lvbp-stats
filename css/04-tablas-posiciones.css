@@ -165,3 +165,22 @@ tr:hover { filter: brightness(0.95); transform: scale(1.01); transition: all 0.2
     padding: 0 !important;
     vertical-align: stretch;
 }
+
+/* ========================================== */
+/* 🆕 ROUND ROBIN */
+/* ========================================== */
+
+/* Quita la rayita blanca debajo de cada celda en la tabla del round robin.
+   Apunta solo a #tabla-posiciones-rr, así NO afecta
+   la tabla de la temporada regular ni la del comodín. */
+#tabla-posiciones-rr td {
+    border-bottom: none !important;
+}
+
+/* Replica en el round robin la regla de la regular que anula el relleno de la
+   primera celda, para que el badge llene toda la celda y la fila
+   quede del mismo grosor que la temporada regular. */
+#round-robin-body tr td:first-child {
+    padding: 0 !important;
+    vertical-align: stretch;
+}
