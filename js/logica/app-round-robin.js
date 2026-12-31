@@ -11,13 +11,13 @@ import { NOTICIAS } from '../datos/noticias.js';
 import { 
     renderNoticias, 
     renderResultados, 
-    renderCalendario, 
     renderLideres, 
     renderPublicidad 
 } from './render/index.js';
 
-// 🆕 Render propio del round robin (lee del dato nuevo)
+// 🆕 Renders propios del round robin (leen de los datos nuevos)
 import { renderPosicionesRoundRobin } from './render/posiciones-round-robin.js';
+import { renderCalendarioRoundRobin } from './render/calendario-round-robin.js';
 
 import { compartirEnRed, compartirSeccion, renderizarBotonesCompartir } from './compartir.js';
 
@@ -89,8 +89,9 @@ async function inicializarRoundRobin() {
         });
     }
     
-    // 2. Renderizar posiciones del round robin (carga aislada)
+    // 2. Renderizar secciones propias del round robin (carga aislada)
     await cargarSeccion('Posiciones round robin', './render/posiciones-round-robin.js', 'renderPosicionesRoundRobin');
+    await cargarSeccion('Calendario round robin', './render/calendario-round-robin.js', 'renderCalendarioRoundRobin');
 
     // 3. Renderizar secciones compartidas (siguen leyendo de la regular por ahora)
     try {
@@ -105,13 +106,6 @@ async function inicializarRoundRobin() {
         console.log('✅ Resultados');
     } catch (e) {
         console.error('❌ Resultados:', e);
-    }
-
-    try {
-        renderCalendario();
-        console.log('✅ Calendario');
-    } catch (e) {
-        console.error('❌ Calendario:', e);
     }
 
     try {
