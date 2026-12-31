@@ -1,7 +1,8 @@
 // ============================================
 // RENDER CALENDARIO - ROUND ROBIN 2026-2027
 // Lee de calendario-round-robin.js
-// Pinta en #calendario-rr-container
+// Pinta en #calendario-container (id real del HTML)
+// Pinta TODOS los juegos del array (la jornada del día)
 // 5 equipos: Tiburones, Leones, Águilas, Tigres, Cardenales
 // ============================================
 
@@ -86,18 +87,15 @@ function crearTarjetaDescanso(fechaTexto) {
 }
 
 export function renderCalendarioRoundRobin() {
-    const container = document.getElementById("calendario-rr-container");
-    const section = document.getElementById("calendario-rr");
+    // 🆕 AJUSTE 1: ids reales del HTML del round robin
+    const container = document.getElementById("calendario-container");
+    const section = document.getElementById("calendario");
     const titulo = section ? section.querySelector(".titulo-seccion") : null;
     if (!container) return;
     container.innerHTML = '';
 
-    // FILTRO CLAVE: solo juegos pendientes (no finalizados).
-    // Cuando el bot marque un juego como finalizado, el render pasa al siguiente.
-    const juegosPendientes = CALENDARIO_RR.filter(j => !j.finalizado);
-
-    // CASO DE DÍA SIN JUEGOS: no hay pendientes
-    if (juegosPendientes.length === 0) {
+    // Si el array llega vacío, tarjeta de descanso
+    if (CALENDARIO_RR.length === 0) {
         const hoy = new Date();
         const fechaHoy = formatearFechaDesdeDate(hoy);
         if (titulo) {
@@ -107,13 +105,10 @@ export function renderCalendarioRoundRobin() {
         return;
     }
 
-    // CASO NORMAL: mostrar SOLO el próximo juego pendiente.
-    // Con un solo juego, el título sale con la fecha larga.
-    const proximoJuego = juegosPendientes[0];
-    const juegosAMostrar = [proximoJuego];
-
-    if (titulo && juegosAMostrar.length > 0) {
-        const fechasUnicas = [...new Set(juegosAMostrar.map(j => j.fecha))];
+    // 🆕 AJUSTE 2: título con la fecha larga si todos los juegos comparten fecha
+    // (jornada del día). Si hay fechas distintas, cae en "PRÓXIMOS JUEGOS".
+    if (titulo && CALENDARIO_RR.length > 0) {
+        const fechasUnicas = [...new Set(CALENDARIO_RR.map(j => j.fecha))];
         let textoFecha;
         if (fechasUnicas.length === 1) {
             textoFecha = formatearFechaLarga(fechasUnicas[0]);
@@ -123,7 +118,8 @@ export function renderCalendarioRoundRobin() {
         titulo.innerHTML = `<img src="https://raw.githubusercontent.com/Margus20/lvbp-stats/main/img/lvbp.png" class="logo-seccion"> <span class="titulo-jornada-texto">JORNADA - ${textoFecha}</span>`;
     }
 
-    juegosAMostrar.forEach(j => {
+    // 🆕 AJUSTE 2: pinta TODOS los juegos del array (los dos de la jornada)
+    CALENDARIO_RR.forEach(j => {
         const card = document.createElement("div");
         card.className = "juego-card" + (j.enVivo ? " en-vivo" : "") + (j.finalizado ? " finalizado" : "");
 
