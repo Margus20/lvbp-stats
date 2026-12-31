@@ -293,3 +293,16 @@
 #calendario-comodin-container {
     grid-template-columns: 1fr !important;
 }
+
+/* ========================================== */
+/* 🆕 ROUND ROBIN */
+/* ========================================== */
+
+/* Fuerza una sola columna en el calendario del round robin para que
+   cada tarjeta de la jornada abarque todo el ancho y se apile una
+   sobre la otra, en cualquier tamaño de pantalla (mobile first).
+   Apunta solo a #calendario-rr-container, así NO afecta la rejilla
+   de dos columnas de la temporada regular ni la del comodín. */
+#calendario-rr-container {
+    grid-template-columns: 1fr !important;
+}
