@@ -1,7 +1,7 @@
 // ============================================
 // NOTICIAS DEL DÍA
 // Generado automáticamente por el bot
-// Fecha: 31 Dic 2026
+// Fecha: 1 Ene 2027
 // ============================================
 
 export const NOTICIAS = [
